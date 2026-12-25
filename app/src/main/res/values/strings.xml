@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">يومي</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">اليوم</string>
+    <string name="nav_tasks">المهام</string>
+    <string name="nav_activity">النشاط</string>
+    <string name="nav_habits">العادات</string>
+    <string name="nav_journal">يومياتي</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">صباح الخير</string>
+    <string name="greeting_afternoon">طاب يومك</string>
+    <string name="greeting_evening">مساء الهدوء</string>
+    <string name="greeting_night">ليلة هانئة</string>
+
+    <!-- Today Screen -->
+    <string name="today_progress_title">إنجاز يومك</string>
+    <string name="today_progress_subtitle">خطوات صغيرة تصنع فرقاً كبيراً</string>
+    <string name="today_tasks_label">مهام منجزة</string>
+    <string name="today_habits_label">عادات مكتملة</string>
+    <string name="today_mood_prompt">كيف تشعر اليوم؟</string>
+    <string name="today_intention_title">نية اليوم</string>
+    <string name="today_intention_placeholder">اكتب تركيزك أو نيتك لهذا اليوم...</string>
+    <string name="today_intention_save">حفظ النية</string>
+    <string name="today_intention_saved">تم حفظ نية اليوم</string>
+    <string name="today_quote_label">إلهام اليوم</string>
+    <string name="today_priorities_title">أهم مهام اليوم</string>
+    <string name="today_see_all">عرض الكل</string>
+    <string name="today_quick_habits_title">عاداتك اليومية</string>
+    <string name="today_no_tasks_title">يومك هادئ ومنظم</string>
+    <string name="today_no_tasks_body">أضف أول مهمة لتبدأ يومك بوضوح وتركيز.</string>
+    <string name="today_add_task">إضافة مهمة</string>
+    <string name="today_water_title">شرب الماء</string>
+    <string name="today_water_unit">%1$d / %2$d أكواب</string>
+    <string name="today_water_add_desc">زيادة كوب ماء</string>
+    <string name="today_water_remove_desc">إنقاص كوب ماء</string>
+    <string name="today_journal_shortcut">دوّن لحظات يومك</string>
+    <string name="today_journal_shortcut_sub">سجّل مشاعرك وما تشعر بالامتنان له اليوم</string>
+
+    <!-- Moods -->
+    <string name="mood_happy">مبتهج</string>
+    <string name="mood_calm">هادئ</string>
+    <string name="mood_energetic">نشيط</string>
+    <string name="mood_reflective">متفكر</string>
+    <string name="mood_tired">مرهق</string>
+
+    <!-- Tasks Screen -->
+    <string name="tasks_title">مهام اليوم</string>
+    <string name="tasks_filter_all">الكل</string>
+    <string name="tasks_filter_active">المتبقية</string>
+    <string name="tasks_filter_done">المكتملة</string>
+    <string name="tasks_block_morning">الصباح</string>
+    <string name="tasks_block_afternoon">الظهيرة</string>
+    <string name="tasks_block_evening">المساء</string>
+    <string name="tasks_block_anytime">أي وقت</string>
+    <string name="tasks_priority_high">عاجلة</string>
+    <string name="tasks_priority_medium">متوسطة</string>
+    <string name="tasks_priority_low">عادية</string>
+    <string name="tasks_empty_title">لا توجد مهام هنا</string>
+    <string name="tasks_empty_body">اضغط على زر الإضافة لتنظيم وقتك وإنجاز ما يهمك.</string>
+    <string name="tasks_dialog_add_title">مهمة جديدة</string>
+    <string name="tasks_dialog_edit_title">تعديل المهمة</string>
+    <string name="tasks_field_title">عنوان المهمة</string>
+    <string name="tasks_field_note">ملاحظات (اختياري)</string>
+    <string name="tasks_field_block">الفترة الزمنية</string>
+    <string name="tasks_field_priority">الأولوية</string>
+    <string name="tasks_clear_completed">مسح المكتملة</string>
+
+    <!-- Habits Screen -->
+    <string name="habits_title">عاداتي اليومية</string>
+    <string name="habits_subtitle">الاستمرارية اليومية تبني أسلوب حياة متوازناً</string>
+    <string name="habits_streak_days">%1$d يوم متتالٍ</string>
+    <string name="habits_empty_title">ابدأ ببناء عاداتك</string>
+    <string name="habits_empty_body">أضف عادة يومية بسيطة وتابع استمراريتك كل يوم.</string>
+    <string name="habits_add_title">عادة جديدة</string>
+    <string name="habits_field_name">اسم العادة</string>
+    <string name="habits_field_target">الوقت المقترح</string>
+    <string name="habits_field_icon">اختر رمزاً</string>
+    <string name="habits_completed_banner">أحسنت! أتممت جميع عادات اليوم</string>
+    <string name="habits_progress_summary">أتممت %1$d من %2$d عادات اليوم</string>
+    <string name="habits_week_title">سجل آخر 7 أيام</string>
+
+    <!-- Journal Screen -->
+    <string name="journal_title">يومياتي</string>
+    <string name="journal_subtitle">مساحتك الخاصة للتأمل والامتنان</string>
+    <string name="journal_empty_title">صفحتك بانتظارك</string>
+    <string name="journal_empty_body">اكتب بضعة سطور عمّا مرّ بك اليوم أو ثلاث نعم تشعر بالامتنان لها.</string>
+    <string name="journal_write_today">اكتب تدوينة اليوم</string>
+    <string name="journal_edit_today">تعديل تدوينة اليوم</string>
+    <string name="journal_dialog_title">تدوينة يومية</string>
+    <string name="journal_field_headline">عنوان قصير لليوم</string>
+    <string name="journal_field_content">ماذا حدث في يومك؟ وكيف تشعر؟</string>
+    <string name="journal_field_gratitude">أشياء أمتن لها اليوم</string>
+    <string name="journal_gratitude_hint_1">الأمر الأول...</string>
+    <string name="journal_gratitude_hint_2">الأمر الثاني...</string>
+    <string name="journal_gratitude_hint_3">الأمر الثالث...</string>
+    <string name="journal_past_entries">التدوينات السابقة</string>
+    <string name="journal_today_badge">اليوم</string>
+
+    <!-- Common -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="desc_hero_banner">صورة بانر يومي</string>
+    <string name="desc_empty_journal">رسم توضيحي لدفتر يوميات مفتوح</string>
+    <string name="desc_delete_item">حذف العنصر</string>
+    <string name="desc_edit_item">تعديل العنصر</string>
+    <string name="desc_toggle_task">تبديل حالة المهمة</string>
+    <string name="desc_toggle_habit">تبديل حالة العادة</string>
+    <string name="desc_prev_day">اليوم السابق</string>
+    <string name="desc_next_day">اليوم التالي</string>
+    <string name="desc_toggle_theme">تبديل المظهر</string>
+
+    <!-- Activity, Workouts, Steps & Calories -->
+    <string name="activity_title">النشاط والتمارين</string>
+    <string name="activity_subtitle">تابع خطواتك وسعراتك وتمارينك اليومية</string>
+    <string name="activity_steps_title">خطوات اليوم</string>
+    <string name="activity_steps_goal">الهدف: %1$,d خطوة</string>
+    <string name="activity_steps_distance">%1$.2f كم تقريباً</string>
+    <string name="activity_steps_add">+500 خطوة</string>
+    <string name="activity_steps_edit">تعديل الخطوات</string>
+    <string name="activity_sensor_enable">تفعيل عداد الخطوات التلقائي</string>
+    <string name="activity_sensor_active">عداد الخطوات التلقائي نشط</string>
+    <string name="activity_sensor_unavailable">هذا الجهاز لا يحتوي على مستشعر خطوات، يمكنك إدخال خطواتك يدوياً.</string>
+    <string name="activity_sensor_permission_denied">تم رفض إذن النشاط البدني، يمكنك إدخال خطواتك يدوياً في أي وقت.</string>
+    <string name="activity_calories_title">السعرات المحروقة</string>
+    <string name="activity_calories_goal">الهدف: %1$,d سعرة</string>
+    <string name="activity_calories_unit">سعرة</string>
+    <string name="activity_calories_from_steps">من الخطوات</string>
+    <string name="activity_calories_from_workouts">من التمارين</string>
+    <string name="activity_calories_intake_title">السعرات المتناولة (اختياري)</string>
+    <string name="activity_calories_intake_add">+100</string>
+    <string name="activity_calories_intake_add_meal">إضافة وجبة</string>
+    <string name="activity_calories_net">الصافي</string>
+    <string name="activity_goals_edit">تعديل الأهداف اليومية</string>
+    <string name="activity_goals_steps_field">هدف الخطوات اليومي</string>
+    <string name="activity_goals_calories_field">هدف حرق السعرات اليومي</string>
+    <string name="activity_workouts_title">تمارين اليوم</string>
+    <string name="activity_workouts_count">%1$d / %2$d مكتملة</string>
+    <string name="activity_workouts_empty_title">لا توجد تمارين مضافة اليوم</string>
+    <string name="activity_workouts_empty_body">اختر تمريناً سريعاً من الأسفل أو أضف تمرينك الخاص.</string>
+    <string name="activity_workout_add_title">تمرين جديد</string>
+    <string name="activity_workout_edit_title">تعديل التمرين</string>
+    <string name="activity_workout_field_title">اسم التمرين</string>
+    <string name="activity_workout_field_category">نوع التمرين</string>
+    <string name="activity_workout_field_duration">المدة (دقيقة)</string>
+    <string name="activity_workout_field_calories">السعرات المحروقة</string>
+    <string name="activity_workout_field_sets">المجموعات أو التفاصيل (اختياري)</string>
+    <string name="activity_workout_duration_label">%1$d دقيقة</string>
+    <string name="activity_workout_cal_label">%1$d سعرة</string>
+    <string name="workout_cat_walk">مشي</string>
+    <string name="workout_cat_run">جري</string>
+    <string name="workout_cat_strength">قوة</string>
+    <string name="workout_cat_stretch">تمدد</string>
+    <string name="workout_cat_cycling">دراجة</string>
+    <string name="workout_cat_other">آخر</string>
+    <string name="today_activity_card_title">الحركة والطاقة</string>
+    <string name="today_activity_steps_short">خطوة</string>
+    <string name="today_activity_kcal_short">سعرة</string>
+    <string name="today_activity_workouts_short">تمرين</string>
+    <string name="desc_fitness_banner">صورة بانر النشاط والتمارين</string>
+    <string name="desc_toggle_workout">تبديل حالة التمرين</string>
+    <string name="activity_steps_dialog_title">تحديث عدد الخطوات</string>
+    <string name="activity_steps_dialog_label">عدد خطوات اليوم</string>
+    <string name="activity_intake_dialog_title">تحديث السعرات المتناولة</string>
+    <string name="activity_intake_dialog_label">إجمالي السعرات المتناولة</string>
+</resources>
