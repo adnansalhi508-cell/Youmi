@@ -108,6 +108,22 @@ secrets {
 
 googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
 
+// Skip Google Services resource generation when google-services.json is absent or
+// belongs to a different package name, since Firebase libraries are currently disabled.
+val expectedAppId = android.defaultConfig.applicationId.orEmpty()
+val googleServicesJsonFile = layout.projectDirectory.file("google-services.json").asFile
+val hasMatchingGoogleServices = googleServicesJsonFile.isFile &&
+  Regex(""""package_name"\s*:\s*"${Regex.escape(expectedAppId)}"""")
+    .containsMatchIn(googleServicesJsonFile.readText())
+if (!hasMatchingGoogleServices) {
+  logger.warn(
+    "Skipping Google Services processing: app/google-services.json is missing or has no client for '$expectedAppId'."
+  )
+}
+tasks.matching { it.name.startsWith("process") && it.name.endsWith("GoogleServices") }.configureEach {
+  enabled = hasMatchingGoogleServices
+}
+
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
