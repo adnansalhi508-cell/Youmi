@@ -68,6 +68,7 @@ import com.example.data.TaskPriority
 import com.example.data.TimeBlock
 import com.example.ui.TaskFilter
 import com.example.ui.YawmiUiState
+import com.example.ui.components.currentLanguageCode
 import com.example.ui.components.priorityLabel
 import com.example.ui.components.timeBlockIcon
 import com.example.ui.components.timeBlockLabel
@@ -119,7 +120,7 @@ fun TasksScreen(
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
-                                text = DateHelper.formatArabicFullDate(uiState.selectedDateKey),
+                                text = DateHelper.formatArabicFullDate(uiState.selectedDateKey, currentLanguageCode()),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -237,9 +238,9 @@ fun TasksScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 val suggestions = listOf(
-                                    "تخطيط أولويات اليوم" to TimeBlock.MORNING,
-                                    "إنجاز مهمة عمل رئيسية" to TimeBlock.AFTERNOON,
-                                    "مكالمة عائلية دافئة" to TimeBlock.EVENING
+                                    stringResource(R.string.preset_task_1) to TimeBlock.MORNING,
+                                    stringResource(R.string.preset_task_2) to TimeBlock.AFTERNOON,
+                                    stringResource(R.string.preset_task_3) to TimeBlock.EVENING
                                 )
                                 suggestions.forEach { (title, block) ->
                                     SuggestionChip(

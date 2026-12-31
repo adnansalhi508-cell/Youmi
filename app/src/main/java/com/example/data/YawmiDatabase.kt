@@ -14,9 +14,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         HabitLog::class,
         DailySnapshot::class,
         DailyWorkout::class,
-        JournalEntry::class
+        JournalEntry::class,
+        QuickNote::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class YawmiDatabase : RoomDatabase() {
@@ -50,6 +51,23 @@ abstract class YawmiDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS quick_notes (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        title TEXT NOT NULL,
+                        content TEXT NOT NULL,
+                        colorKey TEXT NOT NULL,
+                        isPinned INTEGER NOT NULL,
+                        updatedAt INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun getInstance(context: Context): YawmiDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -57,7 +75,7 @@ abstract class YawmiDatabase : RoomDatabase() {
                     YawmiDatabase::class.java,
                     "yawmi_database"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                 INSTANCE = instance
                 instance

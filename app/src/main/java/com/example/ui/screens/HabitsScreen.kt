@@ -59,6 +59,7 @@ import com.example.data.DateHelper
 import com.example.ui.HabitWithStatus
 import com.example.ui.YawmiUiState
 import com.example.ui.components.AnimatedProgressRing
+import com.example.ui.components.currentLanguageCode
 import com.example.ui.components.habitIcon
 import com.example.ui.components.habitIconOptions
 
@@ -149,7 +150,7 @@ fun HabitsScreen(
                                     )
                                 }
                                 Text(
-                                    text = DateHelper.formatArabicFullDate(uiState.selectedDateKey),
+                                    text = DateHelper.formatArabicFullDate(uiState.selectedDateKey, currentLanguageCode()),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.75f)
                                 )
@@ -191,7 +192,7 @@ fun HabitsScreen(
                                             .padding(horizontal = 6.dp, vertical = 3.dp)
                                     ) {
                                         Text(
-                                            text = DateHelper.shortWeekdayLetter(dKey),
+                                            text = DateHelper.shortWeekdayLetter(dKey, currentLanguageCode()),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -266,10 +267,10 @@ fun HabitsScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 val starters = listOf(
-                                    Triple("قراءة 20 دقيقة", "book", "المساء"),
-                                    Triple("المشي 30 دقيقة", "run", "الصباح"),
-                                    Triple("تأمل وهدوء", "meditate", "الصباح"),
-                                    Triple("تدوين الامتنان", "journal", "قبل النوم")
+                                    Triple(stringResource(R.string.preset_habit_1), "book", stringResource(R.string.tasks_block_evening)),
+                                    Triple(stringResource(R.string.preset_habit_2), "run", stringResource(R.string.tasks_block_morning)),
+                                    Triple(stringResource(R.string.preset_habit_3), "meditate", stringResource(R.string.tasks_block_morning)),
+                                    Triple(stringResource(R.string.preset_habit_4), "journal", stringResource(R.string.preset_time_bedtime))
                                 )
                                 starters.forEach { (name, iconKey, target) ->
                                     SuggestionChip(
@@ -434,7 +435,7 @@ private fun HabitCard(
                                 )
                             } else {
                                 Text(
-                                    text = DateHelper.shortWeekdayLetter(dKey),
+                                    text = DateHelper.shortWeekdayLetter(dKey, currentLanguageCode()),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -478,8 +479,9 @@ fun AddHabitDialog(
     onDismiss: () -> Unit,
     onAdd: (name: String, iconKey: String, targetLabel: String) -> Unit
 ) {
+    val defaultTarget = stringResource(R.string.tasks_block_morning)
     var name by remember { mutableStateOf("") }
-    var target by remember { mutableStateOf("الصباح") }
+    var target by remember(defaultTarget) { mutableStateOf(defaultTarget) }
     var selectedIconKey by remember { mutableStateOf("book") }
 
     AlertDialog(

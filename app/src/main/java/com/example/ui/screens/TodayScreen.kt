@@ -33,6 +33,15 @@ import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.automirrored.outlined.StickyNote2
+import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.outlined.WbTwilight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -53,15 +62,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.DailyMood
 import com.example.data.DailyTask
+import com.example.data.DailyTipsData
+import com.example.data.DidYouKnowData
+import com.example.data.MotivationalMessages
 import com.example.data.TaskPriority
 import com.example.data.TimeBlock
 import com.example.ui.HabitWithStatus
@@ -83,6 +99,15 @@ fun TodayScreen(
     onNextDay: () -> Unit,
     onJumpToday: () -> Unit,
     onToggleTheme: () -> Unit,
+    onOpenAbout: () -> Unit = {},
+    onOpenQuickNotes: () -> Unit = {},
+    onOpenWeeklySummary: () -> Unit = {},
+    onOpenCalculator: () -> Unit = {},
+    onOpenYawmiAi: () -> Unit = {},
+    onOpenDailyTips: () -> Unit = {},
+    onOpenDidYouKnow: () -> Unit = {},
+    onOpenExercises: () -> Unit = {},
+    onOpenReminders: () -> Unit = {},
     onSelectMood: (DailyMood) -> Unit,
     onSaveIntention: (String) -> Unit,
     onChangeWater: (Int) -> Unit,
@@ -123,17 +148,43 @@ fun TodayScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // 1. Dynamic Dawn/Dusk Hero Banner
+            // 1. Small Developer Credit (always visually top-right) + Hero Banner
             item(key = "hero") {
-                HeroDateBanner(
-                    selectedDateKey = uiState.selectedDateKey,
-                    isViewingToday = uiState.isViewingToday,
-                    isDark = isDark,
-                    onPrevDay = onPrevDay,
-                    onNextDay = onNextDay,
-                    onJumpToday = onJumpToday,
-                    onToggleTheme = onToggleTheme
-                )
+                val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.developer_credit_home),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 11.sp,
+                                lineHeight = 14.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Right,
+                            modifier = Modifier
+                                .align(if (isRtl) Alignment.CenterStart else Alignment.CenterEnd)
+                                .testTag("home_developer_credit")
+                        )
+                    }
+                    HeroDateBanner(
+                        selectedDateKey = uiState.selectedDateKey,
+                        isViewingToday = uiState.isViewingToday,
+                        isDark = isDark,
+                        onPrevDay = onPrevDay,
+                        onNextDay = onNextDay,
+                        onJumpToday = onJumpToday,
+                        onToggleTheme = onToggleTheme,
+                        onOpenAbout = onOpenAbout,
+                        languageCode = uiState.prefs.language.code
+                    )
+                }
             }
 
             // 2. Daily Progress Overview Card
@@ -189,6 +240,220 @@ fun TodayScreen(
                                     containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
                                 )
                             }
+                        }
+                    }
+                }
+            }
+
+            // 2b. Quick Tools Strip (Tips, Facts, Exercises, Notes, Weekly Summary, Calculator, AI, Reminders, Settings)
+            item(key = "quick_tools") {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.WbSunny,
+                            label = stringResource(R.string.tool_daily_tips),
+                            onClick = onOpenDailyTips,
+                            testTag = "tool_chip_tips"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.Lightbulb,
+                            label = stringResource(R.string.tool_did_you_know),
+                            onClick = onOpenDidYouKnow,
+                            testTag = "tool_chip_facts"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.FitnessCenter,
+                            label = stringResource(R.string.tool_exercises),
+                            onClick = onOpenExercises,
+                            testTag = "tool_chip_exercises"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.AutoMirrored.Outlined.StickyNote2,
+                            label = stringResource(R.string.tool_quick_notes),
+                            onClick = onOpenQuickNotes,
+                            testTag = "tool_chip_notes"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.BarChart,
+                            label = stringResource(R.string.tool_weekly_summary),
+                            onClick = onOpenWeeklySummary,
+                            testTag = "tool_chip_weekly"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.Calculate,
+                            label = stringResource(R.string.tool_calculator),
+                            onClick = onOpenCalculator,
+                            testTag = "tool_chip_calculator"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.AutoAwesome,
+                            label = stringResource(R.string.tool_yawmi_ai),
+                            onClick = onOpenYawmiAi,
+                            isAccent = true,
+                            testTag = "tool_chip_ai"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.Notifications,
+                            label = stringResource(R.string.tool_reminders),
+                            onClick = onOpenReminders,
+                            testTag = "tool_chip_reminders"
+                        )
+                    }
+                    item {
+                        QuickToolChip(
+                            icon = Icons.Outlined.Settings,
+                            label = stringResource(R.string.settings_title),
+                            onClick = onOpenAbout,
+                            testTag = "tool_chip_settings"
+                        )
+                    }
+                }
+            }
+
+            // 2c. Smart Progress-Based Motivational Message Card (toggleable in Settings)
+            if (uiState.prefs.motivationalMessagesEnabled) {
+                item(key = "motivation_card") {
+                    val msg = MotivationalMessages.progressEncouragement(
+                        overallProgress = uiState.overallProgress,
+                        stepsProgress = uiState.stepsProgress,
+                        languageCode = uiState.prefs.language.code,
+                        isPro = uiState.prefs.isSubscribed
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(14.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.AutoAwesome,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.today_motivation_label),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = msg,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 2d. Morning Daily Tip & Did You Know compact preview cards
+            item(key = "tip_and_fact_cards") {
+                val todayTip = remember(uiState.todayKey, uiState.prefs.language.code) {
+                    DailyTipsData.tipOfTheDay(uiState.todayKey, uiState.prefs.language.code)
+                }
+                val todayFact = remember(uiState.todayKey, uiState.prefs.language.code) {
+                    DidYouKnowData.factOfTheDay(uiState.todayKey, uiState.prefs.language.code)
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.5f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.25f)),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(20.dp))
+                            .clickable(onClick = onOpenDailyTips)
+                            .testTag("today_tip_card")
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(Icons.Outlined.WbSunny, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(16.dp))
+                                Text(
+                                    text = stringResource(R.string.tool_daily_tips),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.tertiary,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                            }
+                            Text(
+                                text = todayTip.title,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.25f)),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(20.dp))
+                            .clickable(onClick = onOpenDidYouKnow)
+                            .testTag("today_fact_card")
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(todayFact.emoji, fontSize = 14.sp)
+                                Text(
+                                    text = stringResource(R.string.tool_did_you_know),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.secondary,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                            }
+                            Text(
+                                text = todayFact.title,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
@@ -833,6 +1098,58 @@ private fun ActivityMiniStat(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickToolChip(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    testTag: String,
+    isAccent: Boolean = false
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = if (isAccent) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
+        },
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isAccent) {
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            }
+        ),
+        modifier = Modifier
+            .minimumInteractiveComponentSize()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .testTag(testTag)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (isAccent) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(18.dp)
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isAccent) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

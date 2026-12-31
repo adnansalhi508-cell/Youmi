@@ -93,4 +93,91 @@ interface YawmiDao {
 
     @Query("DELETE FROM journal_entries WHERE dateKey = :dateKey")
     suspend fun deleteJournalEntry(dateKey: String)
+
+    // --- Quick Notes ---
+    @Query("SELECT * FROM quick_notes ORDER BY isPinned DESC, updatedAt DESC")
+    fun observeAllQuickNotes(): Flow<List<QuickNote>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertQuickNote(note: QuickNote): Long
+
+    @Update
+    suspend fun updateQuickNote(note: QuickNote)
+
+    @Delete
+    suspend fun deleteQuickNote(note: QuickNote)
+
+    // --- Range Queries for Weekly Summary ---
+    @Query("SELECT * FROM tasks WHERE dateKey BETWEEN :startKey AND :endKey")
+    fun observeTasksInRange(startKey: String, endKey: String): Flow<List<DailyTask>>
+
+    @Query("SELECT * FROM workouts WHERE dateKey BETWEEN :startKey AND :endKey")
+    fun observeWorkoutsInRange(startKey: String, endKey: String): Flow<List<DailyWorkout>>
+
+    @Query("SELECT * FROM daily_snapshots WHERE dateKey BETWEEN :startKey AND :endKey")
+    fun observeSnapshotsInRange(startKey: String, endKey: String): Flow<List<DailySnapshot>>
+
+    // --- Backup / Restore / Wipe Queries ---
+    @Query("SELECT * FROM tasks")
+    suspend fun getAllTasksOnce(): List<DailyTask>
+
+    @Query("SELECT * FROM habits")
+    suspend fun getAllHabitsOnce(): List<DailyHabit>
+
+    @Query("SELECT * FROM habit_logs")
+    suspend fun getAllHabitLogsOnce(): List<HabitLog>
+
+    @Query("SELECT * FROM daily_snapshots")
+    suspend fun getAllSnapshotsOnce(): List<DailySnapshot>
+
+    @Query("SELECT * FROM workouts")
+    suspend fun getAllWorkoutsOnce(): List<DailyWorkout>
+
+    @Query("SELECT * FROM journal_entries")
+    suspend fun getAllJournalEntriesOnce(): List<JournalEntry>
+
+    @Query("SELECT * FROM quick_notes")
+    suspend fun getAllQuickNotesOnce(): List<QuickNote>
+
+    @Query("DELETE FROM tasks")
+    suspend fun deleteAllTasks()
+
+    @Query("DELETE FROM habits")
+    suspend fun deleteAllHabits()
+
+    @Query("DELETE FROM habit_logs")
+    suspend fun deleteAllHabitLogs()
+
+    @Query("DELETE FROM daily_snapshots")
+    suspend fun deleteAllSnapshots()
+
+    @Query("DELETE FROM workouts")
+    suspend fun deleteAllWorkouts()
+
+    @Query("DELETE FROM journal_entries")
+    suspend fun deleteAllJournalEntries()
+
+    @Query("DELETE FROM quick_notes")
+    suspend fun deleteAllQuickNotes()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllTasks(items: List<DailyTask>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllHabits(items: List<DailyHabit>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllHabitLogs(items: List<HabitLog>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllSnapshots(items: List<DailySnapshot>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllWorkouts(items: List<DailyWorkout>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllJournalEntries(items: List<JournalEntry>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllQuickNotes(items: List<QuickNote>)
 }

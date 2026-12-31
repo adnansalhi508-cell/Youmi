@@ -59,6 +59,7 @@ import com.example.data.DateHelper
 import com.example.data.JournalEntry
 import com.example.ui.YawmiUiState
 import com.example.ui.components.MoodSelectorRow
+import com.example.ui.components.currentLanguageCode
 import com.example.ui.components.moodColor
 import com.example.ui.components.moodIcon
 import com.example.ui.components.moodLabel
@@ -251,7 +252,7 @@ private fun JournalEntryCard(
                         }
                     }
                     Text(
-                        text = DateHelper.formatArabicFullDate(entry.dateKey),
+                        text = DateHelper.formatArabicFullDate(entry.dateKey, currentLanguageCode()),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -362,7 +363,7 @@ private fun JournalEntryCard(
                 Text(
                     stringResource(
                         R.string.confirm_delete_journal_body,
-                        DateHelper.formatArabicFullDate(entry.dateKey)
+                        DateHelper.formatArabicFullDate(entry.dateKey, currentLanguageCode())
                     )
                 )
             },
@@ -422,7 +423,7 @@ fun JournalEditorDialog(
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = DateHelper.formatArabicFullDate(dateKey),
+                    text = DateHelper.formatArabicFullDate(dateKey, currentLanguageCode()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

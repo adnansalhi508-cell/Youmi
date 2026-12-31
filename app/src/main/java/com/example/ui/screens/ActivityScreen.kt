@@ -94,6 +94,7 @@ import com.example.data.DateHelper
 import com.example.data.WorkoutCategory
 import com.example.ui.YawmiUiState
 import com.example.ui.components.AnimatedProgressRing
+import com.example.ui.components.currentLanguageCode
 import java.util.Locale
 
 private data class WorkoutPreset(
@@ -104,13 +105,50 @@ private data class WorkoutPreset(
     val setsLabel: String
 )
 
-private val workoutPresets = listOf(
-    WorkoutPreset("مشي سريع صباحي", WorkoutCategory.WALK, 30, 135, "30 دقيقة"),
-    WorkoutPreset("إحماء وتمدد", WorkoutCategory.STRETCH, 15, 55, "15 دقيقة"),
-    WorkoutPreset("تمارين ضغط وبطن", WorkoutCategory.STRENGTH, 20, 150, "3 × 12"),
-    WorkoutPreset("جري خفيف", WorkoutCategory.RUN, 25, 250, "25 دقيقة"),
-    WorkoutPreset("ركوب الدراجة", WorkoutCategory.CYCLING, 30, 240, "30 دقيقة"),
-    WorkoutPreset("يوغا وتنفس هادئ", WorkoutCategory.STRETCH, 20, 70, "20 دقيقة")
+@Composable
+private fun localizedWorkoutPresets(): List<WorkoutPreset> = listOf(
+    WorkoutPreset(
+        title = stringResource(R.string.preset_workout_walk),
+        category = WorkoutCategory.WALK,
+        durationMinutes = 30,
+        calories = 135,
+        setsLabel = stringResource(R.string.activity_workout_duration_label, 30)
+    ),
+    WorkoutPreset(
+        title = stringResource(R.string.preset_workout_stretch),
+        category = WorkoutCategory.STRETCH,
+        durationMinutes = 15,
+        calories = 55,
+        setsLabel = stringResource(R.string.activity_workout_duration_label, 15)
+    ),
+    WorkoutPreset(
+        title = stringResource(R.string.preset_workout_strength),
+        category = WorkoutCategory.STRENGTH,
+        durationMinutes = 20,
+        calories = 150,
+        setsLabel = "3 × 12"
+    ),
+    WorkoutPreset(
+        title = stringResource(R.string.preset_workout_run),
+        category = WorkoutCategory.RUN,
+        durationMinutes = 25,
+        calories = 250,
+        setsLabel = stringResource(R.string.activity_workout_duration_label, 25)
+    ),
+    WorkoutPreset(
+        title = stringResource(R.string.preset_workout_cycling),
+        category = WorkoutCategory.CYCLING,
+        durationMinutes = 30,
+        calories = 240,
+        setsLabel = stringResource(R.string.activity_workout_duration_label, 30)
+    ),
+    WorkoutPreset(
+        title = stringResource(R.string.preset_workout_yoga),
+        category = WorkoutCategory.STRETCH,
+        durationMinutes = 20,
+        calories = 70,
+        setsLabel = stringResource(R.string.activity_workout_duration_label, 20)
+    )
 )
 
 @Composable
@@ -148,9 +186,13 @@ fun ActivityScreen(
     onEditWorkout: (DailyWorkout) -> Unit,
     onDeleteWorkout: (DailyWorkout) -> Unit,
     onQuickAddWorkout: (String, WorkoutCategory, Int, Int, String) -> Unit,
+    onOpenExerciseLibrary: () -> Unit = {},
+    onOpenSubscription: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val languageCode = currentLanguageCode()
+    val workoutPresets = localizedWorkoutPresets()
     var permissionDenied by remember { mutableStateOf(false) }
     var showStepsDialog by remember { mutableStateOf(false) }
     var showGoalsDialog by remember { mutableStateOf(false) }
@@ -167,9 +209,9 @@ fun ActivityScreen(
         }
     }
 
-    // Automatically attach the real step counter if permission was already granted
-    LaunchedEffect(uiState.isStepSensorAvailable, uiState.isStepSensorActive) {
-        if (uiState.isStepSensorAvailable && !uiState.isStepSensorActive) {
+    // Automatically attach the real step counter if enabled in settings and permission was granted
+    LaunchedEffect(uiState.isStepSensorAvailable, uiState.isStepSensorActive, uiState.prefs.autoStepSensorEnabled) {
+        if (uiState.prefs.autoStepSensorEnabled && uiState.isStepSensorAvailable && !uiState.isStepSensorActive) {
             val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
                 ContextCompat.checkSelfPermission(
                     context,
@@ -279,7 +321,7 @@ fun ActivityScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = DateHelper.formatArabicFullDate(uiState.selectedDateKey),
+                                    text = DateHelper.formatArabicFullDate(uiState.selectedDateKey, languageCode),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = bannerSubColor,
                                     fontWeight = FontWeight.Medium,
@@ -623,6 +665,71 @@ fun ActivityScreen(
                                     )
                                 }
                             }
+                        }
+                    }
+                }
+            }
+
+            // 4b. Home Exercise Library Card
+            item(key = "open_exercise_library") {
+                Button(
+                    onClick = onOpenExerciseLibrary,
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth().testTag("activity_open_library_button")
+                ) {
+                    Icon(Icons.Filled.FitnessCenter, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.activity_open_library))
+                }
+            }
+
+            // 4c. Extra Activity Statistics (Pro feature with transparent unlock CTA)
+            item(key = "extra_activity_stats") {
+                Surface(
+                    shape = RoundedCornerShape(22.dp),
+                    color = if (uiState.prefs.isSubscribed) {
+                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .clickable { if (!uiState.prefs.isSubscribed) onOpenSubscription() }
+                        .testTag("activity_extra_stats_card")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.activity_extra_stats_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        if (uiState.prefs.isSubscribed) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.activity_active_minutes, uiState.activeWalkingMinutes),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                                Text(
+                                    text = stringResource(R.string.activity_weekly_pace, uiState.weeklySummary.averageStepsPerDay),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        } else {
+                            Text(
+                                text = stringResource(R.string.activity_extra_stats_locked),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }

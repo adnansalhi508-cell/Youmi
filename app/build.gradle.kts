@@ -20,6 +20,34 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Public Google AdMob IDs (default to official Google test IDs for safe testing before Play launch).
+    // Override via Gradle properties (-PADMOB_APP_ID=...) or environment variables in CI/CD.
+    val testAppId = "ca-app-pub-3940256099942544~3347511713"
+    val testBannerId = "ca-app-pub-3940256099942544/9214589741"
+    val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
+
+    fun resolveAdMobValue(key: String, fallback: String): String {
+      val fromProp = (project.findProperty(key) as? String)?.trim()
+      if (!fromProp.isNullOrEmpty()) return fromProp
+      val fromEnv = System.getenv(key)?.trim()
+      if (!fromEnv.isNullOrEmpty()) return fromEnv
+      return fallback
+    }
+
+    val admobAppId = resolveAdMobValue("ADMOB_APP_ID", testAppId)
+    val admobBannerId = resolveAdMobValue("ADMOB_BANNER_AD_UNIT_ID", testBannerId)
+    val admobInterstitialId = resolveAdMobValue("ADMOB_INTERSTITIAL_AD_UNIT_ID", testInterstitialId)
+    val usingTestAds =
+      admobAppId == testAppId ||
+        admobBannerId == testBannerId ||
+        admobInterstitialId == testInterstitialId
+
+    manifestPlaceholders["admobAppId"] = admobAppId
+    buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
+    buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$admobBannerId\"")
+    buildConfigField("String", "ADMOB_INTERSTITIAL_AD_UNIT_ID", "\"$admobInterstitialId\"")
+    buildConfigField("Boolean", "ADMOB_USING_TEST_ADS", usingTestAds.toString())
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -124,6 +152,8 @@ dependencies {
   implementation(libs.logging.interceptor)
   implementation(libs.moshi.kotlin)
   implementation(libs.okhttp)
+  implementation(libs.billing.ktx)
+  implementation(libs.play.services.ads)
   // implementation(libs.play.services.location)
   implementation(libs.retrofit)
   testImplementation(libs.androidx.compose.ui.test.junit4)

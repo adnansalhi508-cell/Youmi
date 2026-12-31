@@ -1,6 +1,6 @@
 {
   "name": "يومي",
-  "description": "تطبيق يومي لتنظيم مهام اليوم والعادات وتتبع المزاج وكتابة اليوميات والامتنان",
+  "description": "تطبيق يومي مجاني لتنظيم مهام اليوم والعادات والتمارين والخطوات وكتابة اليوميات والامتنان",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

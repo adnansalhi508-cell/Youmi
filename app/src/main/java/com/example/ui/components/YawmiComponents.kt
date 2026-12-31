@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.SentimentDissatisfied
@@ -64,6 +65,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -85,6 +87,13 @@ import com.example.ui.theme.MoodHappyColor
 import com.example.ui.theme.MoodReflectiveColor
 import com.example.ui.theme.MoodTiredColor
 import kotlin.math.roundToInt
+
+@Composable
+fun currentLanguageCode(): String {
+    val configuration = LocalContext.current.resources.configuration
+    val locale = if (configuration.locales.isEmpty) null else configuration.locales[0]
+    return locale?.language?.ifBlank { "ar" } ?: "ar"
+}
 
 @Composable
 fun moodLabel(mood: DailyMood): String = when (mood) {
@@ -157,6 +166,8 @@ fun HeroDateBanner(
     onNextDay: () -> Unit,
     onJumpToday: () -> Unit,
     onToggleTheme: () -> Unit,
+    onOpenAbout: () -> Unit = {},
+    languageCode: String = "ar",
     modifier: Modifier = Modifier
 ) {
     val hour = DateHelper.currentHourOfDay()
@@ -245,6 +256,25 @@ fun HeroDateBanner(
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
+                            onClick = onOpenAbout,
+                            modifier = Modifier.testTag("app_info_button")
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(pillBg),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Settings,
+                                    contentDescription = stringResource(R.string.settings_title),
+                                    tint = overlayTextColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                        IconButton(
                             onClick = onToggleTheme,
                             modifier = Modifier.testTag("toggle_theme_button")
                         ) {
@@ -285,7 +315,7 @@ fun HeroDateBanner(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = DateHelper.formatArabicFullDate(selectedDateKey),
+                            text = DateHelper.formatArabicFullDate(selectedDateKey, languageCode),
                             style = MaterialTheme.typography.bodyLarge,
                             color = overlayMutedColor,
                             fontWeight = FontWeight.Medium,

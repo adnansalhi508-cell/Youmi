@@ -74,7 +74,16 @@ class StepCounterManager(context: Context) : SensorEventListener {
         private const val KEY_LAST_TOTAL = "sensor_last_total_steps"
 
         /** Approximate distance in kilometers assuming ~0.76 m average stride length. */
-        fun estimateDistanceKm(steps: Int): Double = (steps.coerceAtLeast(0) * 0.76) / 1000.0
+        fun estimateDistanceKm(steps: Int): Double = estimateDistanceKm(steps, 76)
+
+        /** Approximate distance in kilometers using a user-configured stride length in cm. */
+        fun estimateDistanceKm(steps: Int, stepLengthCm: Int): Double {
+            val safeStrideMeters = stepLengthCm.coerceIn(40, 120) / 100.0
+            return (steps.coerceAtLeast(0) * safeStrideMeters) / 1000.0
+        }
+
+        /** Approximate active walking minutes (~100 steps per minute moderate pace). */
+        fun estimateActiveMinutes(steps: Int): Int = (steps.coerceAtLeast(0) / 100)
 
         /** Approximate calories burned from walking steps (~0.04 kcal per step). */
         fun estimateCaloriesFromSteps(steps: Int): Int = (steps.coerceAtLeast(0) * 0.04).toInt()

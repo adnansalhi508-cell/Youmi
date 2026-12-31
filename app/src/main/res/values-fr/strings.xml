@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yawmi</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Aujourd\'hui</string>
+    <string name="nav_tasks">Tâches</string>
+    <string name="nav_activity">Activité</string>
+    <string name="nav_habits">Habitudes</string>
+    <string name="nav_journal">Journal</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">Bonjour</string>
+    <string name="greeting_afternoon">Bon après-midi</string>
+    <string name="greeting_evening">Bonsoir</string>
+    <string name="greeting_night">Bonne nuit</string>
+
+    <!-- Today Screen -->
+    <string name="today_progress_title">Votre progression</string>
+    <string name="today_progress_subtitle">De petits pas créent de grands changements</string>
+    <string name="today_tasks_label">Tâches faites</string>
+    <string name="today_habits_label">Habitudes faites</string>
+    <string name="today_mood_prompt">Comment vous sentez-vous ?</string>
+    <string name="today_intention_title">Intention du jour</string>
+    <string name="today_intention_placeholder">Écrivez votre priorité du jour...</string>
+    <string name="today_intention_save">Enregistrer</string>
+    <string name="today_intention_saved">Intention enregistrée</string>
+    <string name="today_quote_label">Inspiration du jour</string>
+    <string name="today_priorities_title">Tâches principales</string>
+    <string name="today_see_all">Tout voir</string>
+    <string name="today_quick_habits_title">Vos habitudes</string>
+    <string name="today_no_tasks_title">Journée calme et organisée</string>
+    <string name="today_no_tasks_body">Ajoutez votre première tâche pour démarrer avec clarté.</string>
+    <string name="today_add_task">Ajouter une tâche</string>
+    <string name="today_water_title">Hydratation</string>
+    <string name="today_water_unit">%1$d / %2$d verres</string>
+    <string name="today_water_add_desc">Ajouter un verre d\'eau</string>
+    <string name="today_water_remove_desc">Retirer un verre d\'eau</string>
+    <string name="today_journal_shortcut">Écrire dans votre journal</string>
+    <string name="today_journal_shortcut_sub">Notez vos pensées et vos gratitudes du jour</string>
+
+    <!-- Moods -->
+    <string name="mood_happy">Joyeux</string>
+    <string name="mood_calm">Calme</string>
+    <string name="mood_energetic">Énergique</string>
+    <string name="mood_reflective">Réfléchi</string>
+    <string name="mood_tired">Fatigué</string>
+
+    <!-- Tasks Screen -->
+    <string name="tasks_title">Tâches du jour</string>
+    <string name="tasks_filter_all">Toutes</string>
+    <string name="tasks_filter_active">À faire</string>
+    <string name="tasks_filter_done">Terminées</string>
+    <string name="tasks_block_morning">Matin</string>
+    <string name="tasks_block_afternoon">Après-midi</string>
+    <string name="tasks_block_evening">Soir</string>
+    <string name="tasks_block_anytime">N\'importe quand</string>
+    <string name="tasks_priority_high">Haute</string>
+    <string name="tasks_priority_medium">Moyenne</string>
+    <string name="tasks_priority_low">Basse</string>
+    <string name="tasks_empty_title">Aucune tâche ici</string>
+    <string name="tasks_empty_body">Appuyez sur + pour organiser votre journée.</string>
+    <string name="tasks_dialog_add_title">Nouvelle tâche</string>
+    <string name="tasks_dialog_edit_title">Modifier la tâche</string>
+    <string name="tasks_field_title">Titre</string>
+    <string name="tasks_field_note">Notes (optionnel)</string>
+    <string name="tasks_field_block">Moment</string>
+    <string name="tasks_field_priority">Priorité</string>
+    <string name="tasks_clear_completed">Effacer terminées</string>
+
+    <!-- Habits Screen -->
+    <string name="habits_title">Mes habitudes</string>
+    <string name="habits_subtitle">La régularité bâtit un quotidien équilibré</string>
+    <string name="habits_streak_days">%1$d j de suite</string>
+    <string name="habits_empty_title">Créez vos habitudes</string>
+    <string name="habits_empty_body">Ajoutez une habitude simple et suivez votre série chaque jour.</string>
+    <string name="habits_add_title">Nouvelle habitude</string>
+    <string name="habits_field_name">Nom de l\'habitude</string>
+    <string name="habits_field_target">Moment suggéré</string>
+    <string name="habits_field_icon">Choisir une icône</string>
+    <string name="habits_completed_banner">Bravo ! Toutes les habitudes du jour sont faites</string>
+    <string name="habits_progress_summary">%1$d sur %2$d habitudes faites aujourd\'hui</string>
+    <string name="habits_week_title">7 derniers jours</string>
+
+    <!-- Journal Screen -->
+    <string name="journal_title">Journal</string>
+    <string name="journal_subtitle">Votre espace personnel de réflexion et gratitude</string>
+    <string name="journal_empty_title">Votre page vous attend</string>
+    <string name="journal_empty_body">Écrivez quelques lignes sur votre journée ou trois gratitudes.</string>
+    <string name="journal_write_today">Écrire aujourd\'hui</string>
+    <string name="journal_edit_today">Modifier aujourd\'hui</string>
+    <string name="journal_dialog_title">Entrée de journal</string>
+    <string name="journal_field_headline">Titre du jour</string>
+    <string name="journal_field_content">Comment s\'est passée votre journée ?</string>
+    <string name="journal_field_gratitude">Mes gratitudes du jour</string>
+    <string name="journal_gratitude_hint_1">Première chose...</string>
+    <string name="journal_gratitude_hint_2">Deuxième chose...</string>
+    <string name="journal_gratitude_hint_3">Troisième chose...</string>
+    <string name="journal_past_entries">Entrées précédentes</string>
+    <string name="journal_today_badge">Aujourd\'hui</string>
+
+    <!-- Common -->
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_back">Retour</string>
+    <string name="desc_hero_banner">Bannière Yawmi</string>
+    <string name="desc_empty_journal">Illustration de journal ouvert</string>
+    <string name="desc_delete_item">Supprimer</string>
+    <string name="desc_edit_item">Modifier</string>
+    <string name="desc_toggle_task">Basculer la tâche</string>
+    <string name="desc_toggle_habit">Basculer l\'habitude</string>
+    <string name="desc_prev_day">Jour précédent</string>
+    <string name="desc_next_day">Jour suivant</string>
+    <string name="desc_toggle_theme">Changer le thème</string>
+
+    <!-- Activity -->
+    <string name="activity_title">Activité &amp; Sport</string>
+    <string name="activity_subtitle">Suivez vos pas, calories et entraînements</string>
+    <string name="activity_steps_title">Pas du jour</string>
+    <string name="activity_steps_goal">Objectif : %1$,d pas</string>
+    <string name="activity_steps_distance">~%1$.2f km</string>
+    <string name="activity_steps_add">+500 pas</string>
+    <string name="activity_steps_edit">Modifier les pas</string>
+    <string name="activity_sensor_enable">Activer le podomètre</string>
+    <string name="activity_sensor_active">Podomètre actif</string>
+    <string name="activity_sensor_unavailable">Pas de capteur de pas : saisissez vos pas manuellement.</string>
+    <string name="activity_sensor_permission_denied">Permission refusée : saisie manuelle disponible.</string>
+    <string name="activity_calories_title">Calories brûlées</string>
+    <string name="activity_calories_goal">Objectif : %1$,d kcal</string>
+    <string name="activity_calories_unit">kcal</string>
+    <string name="activity_calories_from_steps">Des pas</string>
+    <string name="activity_calories_from_workouts">Des séances</string>
+    <string name="activity_calories_intake_title">Calories consommées</string>
+    <string name="activity_calories_intake_add">+100</string>
+    <string name="activity_calories_intake_add_meal">Ajouter repas</string>
+    <string name="activity_calories_net">Net</string>
+    <string name="activity_goals_edit">Modifier les objectifs</string>
+    <string name="activity_goals_steps_field">Objectif de pas quotidien</string>
+    <string name="activity_goals_calories_field">Objectif de calories</string>
+    <string name="activity_workouts_title">Séances du jour</string>
+    <string name="activity_workouts_count">%1$d / %2$d terminées</string>
+    <string name="activity_workouts_empty_title">Aucune séance aujourd\'hui</string>
+    <string name="activity_workouts_empty_body">Choisissez un modèle rapide ou ajoutez votre séance.</string>
+    <string name="activity_workout_add_title">Nouvelle séance</string>
+    <string name="activity_workout_edit_title">Modifier la séance</string>
+    <string name="activity_workout_field_title">Nom</string>
+    <string name="activity_workout_field_category">Type</string>
+    <string name="activity_workout_field_duration">Durée (min)</string>
+    <string name="activity_workout_field_calories">Calories brûlées</string>
+    <string name="activity_workout_field_sets">Séries ou détails (optionnel)</string>
+    <string name="activity_workout_duration_label">%1$d min</string>
+    <string name="activity_workout_cal_label">%1$d kcal</string>
+    <string name="workout_cat_walk">Marche</string>
+    <string name="workout_cat_run">Course</string>
+    <string name="workout_cat_strength">Force</string>
+    <string name="workout_cat_stretch">Étirements</string>
+    <string name="workout_cat_cycling">Vélo</string>
+    <string name="workout_cat_other">Autre</string>
+    <string name="today_activity_card_title">Mouvement &amp; Énergie</string>
+    <string name="today_activity_steps_short">pas</string>
+    <string name="today_activity_kcal_short">kcal</string>
+    <string name="today_activity_workouts_short">séances</string>
+    <string name="desc_fitness_banner">Bannière activité</string>
+    <string name="desc_toggle_workout">Basculer la séance</string>
+    <string name="activity_steps_dialog_title">Mettre à jour les pas</string>
+    <string name="activity_steps_dialog_label">Pas d\'aujourd\'hui</string>
+    <string name="activity_intake_dialog_title">Mettre à jour les calories</string>
+    <string name="activity_intake_dialog_label">Total consommé</string>
+
+    <!-- Confirmations -->
+    <string name="confirm_delete_habit_title">Supprimer l\'habitude ?</string>
+    <string name="confirm_delete_habit_body">« %1$s » et son historique seront supprimés.</string>
+    <string name="confirm_delete_journal_title">Supprimer l\'entrée ?</string>
+    <string name="confirm_delete_journal_body">L\'entrée du %1$s sera définitivement supprimée.</string>
+
+    <!-- Ads & App Info -->
+    <string name="ads_banner_content_desc">Publicité Google AdMob</string>
+    <string name="ads_test_banner_preview">Annonce de test (Google AdMob)</string>
+    <string name="desc_app_info">À propos et confidentialité</string>
+    <string name="app_info_title">À propos de Yawmi</string>
+    <string name="app_info_version">Version %1$s</string>
+    <string name="app_info_free_badge">Application gratuite avec publicités</string>
+    <string name="app_info_free_body">Yawmi est gratuit et financé par de légères annonces Google AdMob.</string>
+    <string name="app_info_test_ads_active">Mode annonces de test actif avant publication sur Google Play.</string>
+    <string name="app_info_live_ads_active">Annonces réelles actives.</string>
+    <string name="app_info_privacy_title">Confidentialité et données</string>
+    <string name="app_info_privacy_body">Vos tâches, habitudes, séances, notes et journal sont stockés localement sur votre appareil. Google Mobile Ads peut utiliser l\'identifiant publicitaire (AD_ID) si les annonces sont activées.</string>
+    <string name="app_info_ok">OK</string>
+
+    <!-- Tools -->
+    <string name="tool_quick_notes">Notes rapides</string>
+    <string name="tool_weekly_summary">Résumé hebdo</string>
+    <string name="tool_calculator">Calculatrice</string>
+    <string name="tool_yawmi_ai">Yawmi AI</string>
+    <string name="calc_error">Erreur</string>
+    <string name="calc_backspace">Effacer</string>
+
+    <!-- Quick Notes -->
+    <string name="notes_search_hint">Rechercher dans vos notes...</string>
+    <string name="notes_empty_title">Aucune note rapide</string>
+    <string name="notes_empty_body">Enregistrez vos idées hors ligne directement sur votre appareil.</string>
+    <string name="notes_untitled">Note sans titre</string>
+    <string name="notes_pin_desc">Épingler la note</string>
+    <string name="notes_add_title">Nouvelle note</string>
+    <string name="notes_edit_title">Modifier la note</string>
+    <string name="notes_field_title">Titre (optionnel)</string>
+    <string name="notes_field_content">Contenu</string>
+
+    <!-- Weekly Summary -->
+    <string name="weekly_tasks_headline">Réalisations de la semaine</string>
+    <string name="weekly_tasks_ratio">%1$d sur %2$d tâches terminées</string>
+    <string name="weekly_dominant_mood">Humeur dominante : %1$s</string>
+    <string name="weekly_steps_total">Total des pas</string>
+    <string name="weekly_steps_avg">Moy. : %1$d / jour</string>
+    <string name="weekly_calories_total">Calories brûlées</string>
+    <string name="weekly_workouts_done">%1$d séances faites</string>
+    <string name="weekly_habits_checkins">Habitudes cochées</string>
+    <string name="weekly_water_journal">Verres d\'eau</string>
+    <string name="weekly_journal_count">%1$d entrées journal</string>
+    <string name="weekly_chart_title">Pas des 7 derniers jours</string>
+
+    <!-- Yawmi AI -->
+    <string name="ai_requires_firebase_notice">Note : les réponses Gemini en direct nécessitent Firebase AI Logic. Des réponses de démonstration sont affichées.</string>
+    <string name="ai_pro_gate_title">Débloquez Yawmi AI avec Pro</string>
+    <string name="ai_pro_gate_body">Les fonctions de base restent gratuites. L\'abonnement optionnel (%1$s/mois) débloque Yawmi AI et retire les publicités.</string>
+    <string name="ai_welcome_message">Bonjour ! Posez-moi une question sur votre journée, vos tâches ou vos objectifs.</string>
+    <string name="ai_thinking">Réflexion en cours...</string>
+    <string name="ai_input_hint">Posez votre question...</string>
+    <string name="ai_send_desc">Envoyer</string>
+
+    <!-- Settings & Subscription -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_theme_title">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="settings_reminder_title">Rappel quotidien des tâches</string>
+    <string name="settings_reminder_subtitle">Notification douce optionnelle pour revoir vos tâches.</string>
+    <string name="settings_reminder_time">Heure du rappel : %1$s</string>
+    <string name="settings_reminder_permission_denied">Permission de notification refusée.</string>
+    <string name="settings_ads_title">Publicités Google AdMob</string>
+    <string name="settings_ads_subtitle">Afficher des annonces discrètes pour soutenir l\'application gratuite.</string>
+    <string name="settings_ads_removed_for_pro">Publicités retirées automatiquement pour les abonnés Pro.</string>
+    <string name="sub_section_title">Yawmi Pro (Optionnel)</string>
+    <string name="sub_section_desc">Abonnement optionnel à %1$s/mois via Google Play Billing pour Yawmi AI et sans publicité. Les fonctions de base restent gratuites.</string>
+    <string name="sub_status_active">Statut : Yawmi Pro actif</string>
+    <string name="sub_status_free">Statut : Formule gratuite</string>
+    <string name="sub_cta_button">S\'abonner — %1$s/mois</string>
+    <string name="sub_cancel_manage_button">Gérer / Annuler</string>
+    <string name="sub_restore_button">Restaurer</string>
+    <string name="sub_billing_unavailable_hint">Le paiement sera actif après publication et ajout du produit yawmi_pro_monthly sur Google Play Console.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Rappels quotidiens</string>
+    <string name="notification_channel_desc">Rappel optionnel pour organiser vos tâches dans Yawmi</string>
+    <string name="notification_daily_title">C\'est l\'heure de Yawmi</string>
+    <string name="notification_daily_body">Consultez vos tâches et habitudes du jour en toute sérénité.</string>
+
+    <!-- Presets -->
+    <string name="preset_task_1">Planifier les priorités</string>
+    <string name="preset_task_2">Avancer sur la tâche clé</string>
+    <string name="preset_task_3">Appel en famille</string>
+    <string name="preset_habit_1">Lire 20 minutes</string>
+    <string name="preset_habit_2">Marcher 30 minutes</string>
+    <string name="preset_habit_3">Méditation calme</string>
+    <string name="preset_habit_4">Journal de gratitude</string>
+    <string name="preset_time_bedtime">Avant de dormir</string>
+    <string name="preset_workout_walk">Marche rapide matinale</string>
+    <string name="preset_workout_stretch">Échauffement &amp; étirements</string>
+    <string name="preset_workout_strength">Pompes &amp; gainage</string>
+    <string name="preset_workout_run">Footing léger</string>
+    <string name="preset_workout_cycling">Vélo</string>
+    <string name="preset_workout_yoga">Yoga &amp; respiration</string>
+
+    <!-- New Features -->
+    <string name="filter_all">Tout</string>
+    <string name="tool_daily_tips">Conseils</string>
+    <string name="tool_did_you_know">Le saviez-vous ?</string>
+    <string name="tool_exercises">Exercices</string>
+    <string name="tool_reminders">Rappels</string>
+
+    <string name="tips_screen_title">Conseils quotidiens</string>
+    <string name="tips_today_label">Conseil du matin</string>
+    <string name="tip_cat_health">Santé</string>
+    <string name="tip_cat_study">Études</string>
+    <string name="tip_cat_sleep">Sommeil</string>
+    <string name="tip_cat_sports">Sport</string>
+    <string name="tip_cat_time">Temps</string>
+
+    <string name="facts_screen_title">Le saviez-vous ?</string>
+    <string name="facts_today_label">Fait du jour</string>
+    <string name="fact_cat_fruits">Fruits &amp; Lég.</string>
+    <string name="fact_cat_body">Corps humain</string>
+    <string name="fact_cat_nature">Nature</string>
+    <string name="fact_cat_science">Sciences</string>
+
+    <string name="exercises_screen_title">Exercices à la maison</string>
+    <string name="exercises_profile_title">Votre profil sportif</string>
+    <string name="exercises_profile_summary">Âge : %1$d ans • Niveau : %2$s</string>
+    <string name="exercises_age_label">Âge : %1$d ans</string>
+    <string name="exercises_level_label">Niveau d\'activité</string>
+    <string name="level_beginner">Débutant</string>
+    <string name="level_intermediate">Modéré</string>
+    <string name="level_active">Actif</string>
+    <string name="ex_cat_warmup">Échauffement</string>
+    <string name="ex_cat_strength">Force</string>
+    <string name="ex_cat_flexibility">Souplesse</string>
+    <string name="ex_cat_cardio">Cardio</string>
+    <string name="ex_cat_relaxation">Détente</string>
+    <string name="exercises_steps_header">Comment réaliser :</string>
+    <string name="exercises_add_to_today">Ajouter</string>
+    <string name="exercises_start_timer">Démarrer</string>
+    <string name="exercises_finish_log">Terminer</string>
+    <string name="exercises_pause">Pause</string>
+    <string name="exercises_logged_toast">« %1$s » ajouté aux séances du jour</string>
+
+    <string name="reminders_screen_title">Rappels personnalisés</string>
+    <string name="reminders_customize">Personnaliser</string>
+    <string name="reminders_hide_options">Masquer</string>
+    <string name="reminders_custom_message_label">Message personnalisé (optionnel)</string>
+    <string name="reminders_sound_label">Son d\'alerte</string>
+    <string name="reminders_pick_tone">Son système</string>
+    <string name="reminders_test_button">Tester</string>
+    <string name="reminder_type_tasks">Rappel des tâches</string>
+    <string name="reminder_type_habits">Rappel des habitudes</string>
+    <string name="reminder_type_workouts">Rappel sport</string>
+    <string name="reminder_type_water">Rappel eau</string>
+    <string name="reminder_type_sleep">Rappel sommeil</string>
+    <string name="reminder_type_study">Rappel études</string>
+    <string name="reminder_type_daily_tip">Conseil du matin</string>
+    <string name="reminder_type_did_you_know">Le saviez-vous ?</string>
+    <string name="sound_preset_default">Défaut</string>
+    <string name="sound_preset_soft">Doux</string>
+    <string name="sound_preset_chime">Carillon</string>
+    <string name="sound_preset_nature">Nature</string>
+    <string name="sound_preset_silent">Silencieux</string>
+    <string name="notification_channel_custom">Son personnalisé</string>
+    <string name="notification_habits_body">C\'est l\'heure de vos habitudes quotidiennes.</string>
+    <string name="notification_workouts_body">Accordez-vous quelques minutes pour bouger aujourd\'hui.</string>
+    <string name="notification_water_body">Pensez à boire un verre d\'eau maintenant.</string>
+    <string name="notification_sleep_body">Il est temps de préparer une nuit reposante.</string>
+    <string name="notification_study_body">Bon moment pour une session de révision ciblée.</string>
+    <string name="day_mon_short">L</string>
+    <string name="day_tue_short">M</string>
+    <string name="day_wed_short">M</string>
+    <string name="day_thu_short">J</string>
+    <string name="day_fri_short">V</string>
+    <string name="day_sat_short">S</string>
+    <string name="day_sun_short">D</string>
+
+    <string name="sub_page_title">Abonnement Yawmi AI</string>
+    <string name="sub_price_per_month">%1$s / mois</string>
+    <string name="sub_optional_note">Optionnel — toutes les fonctions de base restent gratuites.</string>
+    <string name="sub_active_since">Actif depuis : %1$s</string>
+    <string name="sub_renewal_note">Consultez ou gérez la date exacte de renouvellement dans Google Play.</string>
+    <string name="sub_benefits_title">Avantages Yawmi Pro</string>
+    <string name="sub_benefit_ai">Assistant Q&amp;R Yawmi AI</string>
+    <string name="sub_benefit_workout_coach">Messages motivants pendant l\'exercice</string>
+    <string name="sub_benefit_progress_coach">Encouragements selon vos progrès</string>
+    <string name="sub_benefit_calculator">Calculatrice intégrée</string>
+    <string name="sub_benefit_extra_stats">Statistiques avancées de pas</string>
+    <string name="sub_benefit_no_ads">Suppression des publicités</string>
+    <string name="sub_manage_plan_button">Voir l\'offre (%1$s)</string>
+
+    <string name="settings_reminders_summary">Rappels actifs : %1$d sur 8</string>
+    <string name="settings_motivational_title">Messages motivants</string>
+    <string name="settings_motivational_subtitle">Afficher des encouragements selon vos progrès et vos séances.</string>
+    <string name="settings_steps_title">Réglages du podomètre</string>
+    <string name="settings_steps_sensor_toggle">Activer le capteur automatiquement</string>
+    <string name="settings_steps_config_summary">Objectif : %1$,d pas • Foulée : %2$d cm</string>
+    <string name="settings_stride_label">Longueur de foulée : %1$d cm</string>
+    <string name="settings_data_title">Sauvegarde &amp; Données</string>
+    <string name="settings_backup_action">Sauvegarder</string>
+    <string name="settings_restore_action">Restaurer</string>
+    <string name="settings_export_action">Exporter</string>
+    <string name="settings_share_action">Partager</string>
+    <string name="settings_delete_all_action">Supprimer toutes les données</string>
+    <string name="settings_backup_success">Fichier enregistré avec succès.</string>
+    <string name="settings_backup_error">Impossible d\'enregistrer le fichier.</string>
+    <string name="settings_restore_success">%1$d éléments restaurés.</string>
+    <string name="settings_restore_error">Fichier de sauvegarde invalide.</string>
+    <string name="settings_delete_confirm_title">Tout supprimer ?</string>
+    <string name="settings_delete_confirm_body">Toutes vos tâches, habitudes, séances, notes et entrées seront effacées.</string>
+    <string name="settings_delete_done">Données locales supprimées.</string>
+    <string name="settings_about_title">Infos &amp; Support</string>
+    <string name="settings_contact_support">Contacter le support</string>
+    <string name="settings_support_email_copied">E-mail support : %1$s</string>
+
+    <string name="activity_open_library">Bibliothèque d\'exercices</string>
+    <string name="activity_extra_stats_title">Stats avancées (Pro)</string>
+    <string name="activity_extra_stats_locked">Débloquez Pro pour les minutes actives, la distance précise et la moyenne hebdo.</string>
+    <string name="activity_active_minutes">%1$d min actives</string>
+    <string name="activity_weekly_pace">Moy. %1$,d pas/j</string>
+    <string name="today_motivation_label">Motivation</string>
+    <string name="developer_credit_home">Développé par :\nAdnan Al-Salhi</string>
+</resources>

@@ -221,4 +221,100 @@ class YawmiRepository(private val dao: YawmiDao) {
     suspend fun deleteJournalEntry(dateKey: String) {
         dao.deleteJournalEntry(dateKey)
     }
+
+    // --- Quick Notes ---
+    fun observeAllQuickNotes(): Flow<List<QuickNote>> =
+        dao.observeAllQuickNotes()
+
+    suspend fun addQuickNote(title: String, content: String, colorKey: String, isPinned: Boolean = false) {
+        val cleanContent = content.trim()
+        val cleanTitle = title.trim()
+        if (cleanContent.isEmpty() && cleanTitle.isEmpty()) return
+        dao.upsertQuickNote(
+            QuickNote(
+                title = cleanTitle,
+                content = cleanContent,
+                colorKey = colorKey,
+                isPinned = isPinned,
+                updatedAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    suspend fun updateQuickNote(existing: QuickNote, title: String, content: String, colorKey: String, isPinned: Boolean) {
+        val cleanContent = content.trim()
+        val cleanTitle = title.trim()
+        if (cleanContent.isEmpty() && cleanTitle.isEmpty()) return
+        dao.updateQuickNote(
+            existing.copy(
+                title = cleanTitle,
+                content = cleanContent,
+                colorKey = colorKey,
+                isPinned = isPinned,
+                updatedAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    suspend fun toggleNotePinned(note: QuickNote) {
+        dao.updateQuickNote(note.copy(isPinned = !note.isPinned, updatedAt = System.currentTimeMillis()))
+    }
+
+    suspend fun deleteQuickNote(note: QuickNote) {
+        dao.deleteQuickNote(note)
+    }
+
+    // --- Weekly Summary ---
+    fun observeTasksInRange(startKey: String, endKey: String): Flow<List<DailyTask>> =
+        dao.observeTasksInRange(startKey, endKey)
+
+    fun observeWorkoutsInRange(startKey: String, endKey: String): Flow<List<DailyWorkout>> =
+        dao.observeWorkoutsInRange(startKey, endKey)
+
+    fun observeSnapshotsInRange(startKey: String, endKey: String): Flow<List<DailySnapshot>> =
+        dao.observeSnapshotsInRange(startKey, endKey)
+
+    // --- Backup, Restore & Delete All ---
+    suspend fun exportBackupData(prefs: UserPreferences, remindersJson: String): YawmiBackupPayload =
+        YawmiBackupPayload(
+            version = YawmiBackupManager.BACKUP_VERSION,
+            exportedAtMillis = System.currentTimeMillis(),
+            languageCode = prefs.language.code,
+            adsEnabled = prefs.adsEnabled,
+            motivationalMessagesEnabled = prefs.motivationalMessagesEnabled,
+            autoStepSensorEnabled = prefs.autoStepSensorEnabled,
+            defaultStepsGoal = prefs.defaultStepsGoal,
+            stepLengthCm = prefs.stepLengthCm,
+            userAge = prefs.userAge,
+            activityLevel = prefs.activityLevel.storageValue,
+            remindersJson = remindersJson,
+            tasks = dao.getAllTasksOnce(),
+            habits = dao.getAllHabitsOnce(),
+            habitLogs = dao.getAllHabitLogsOnce(),
+            snapshots = dao.getAllSnapshotsOnce(),
+            workouts = dao.getAllWorkoutsOnce(),
+            journalEntries = dao.getAllJournalEntriesOnce(),
+            quickNotes = dao.getAllQuickNotesOnce()
+        )
+
+    suspend fun restoreBackupData(payload: YawmiBackupPayload) {
+        deleteAllData()
+        if (payload.tasks.isNotEmpty()) dao.insertAllTasks(payload.tasks)
+        if (payload.habits.isNotEmpty()) dao.insertAllHabits(payload.habits)
+        if (payload.habitLogs.isNotEmpty()) dao.insertAllHabitLogs(payload.habitLogs)
+        if (payload.snapshots.isNotEmpty()) dao.insertAllSnapshots(payload.snapshots)
+        if (payload.workouts.isNotEmpty()) dao.insertAllWorkouts(payload.workouts)
+        if (payload.journalEntries.isNotEmpty()) dao.insertAllJournalEntries(payload.journalEntries)
+        if (payload.quickNotes.isNotEmpty()) dao.insertAllQuickNotes(payload.quickNotes)
+    }
+
+    suspend fun deleteAllData() {
+        dao.deleteAllTasks()
+        dao.deleteAllHabits()
+        dao.deleteAllHabitLogs()
+        dao.deleteAllSnapshots()
+        dao.deleteAllWorkouts()
+        dao.deleteAllJournalEntries()
+        dao.deleteAllQuickNotes()
+    }
 }

@@ -175,4 +175,229 @@
     <string name="confirm_delete_habit_body">سيتم حذف «%1$s» مع سجل استمراريتها بالكامل.</string>
     <string name="confirm_delete_journal_title">حذف التدوينة؟</string>
     <string name="confirm_delete_journal_body">سيتم حذف تدوينة يوم %1$s ولا يمكن التراجع عن ذلك.</string>
+
+    <!-- Ads & Publishing Info -->
+    <string name="ads_banner_content_desc">مساحة إعلانية من Google AdMob</string>
+    <string name="ads_test_banner_preview">إعلان تجريبي (Google AdMob)</string>
+    <string name="desc_app_info">حول التطبيق والخصوصية</string>
+    <string name="app_info_title">عن تطبيق يومي</string>
+    <string name="app_info_version">الإصدار %1$s</string>
+    <string name="app_info_free_badge">تطبيق مجاني مدعوم بالإعلانات</string>
+    <string name="app_info_free_body">تطبيق يومي متاح مجاناً للجميع، ويُعرض فيه محتوى إعلاني خفيف عبر Google AdMob لدعم استمرار التطوير والتحديثات.</string>
+    <string name="app_info_test_ads_active">وضع الإعلانات التجريبية نشط حالياً للاختبار الآمن قبل النشر على Google Play.</string>
+    <string name="app_info_live_ads_active">تم تفعيل الإعلانات الحقيقية الجاهزة للنشر.</string>
+    <string name="app_info_privacy_title">الخصوصية والبيانات</string>
+    <string name="app_info_privacy_body">تُحفظ مهامك وعاداتك وتمارينك وخطواتك وملاحظاتك ويومياتك محلياً على جهازك فقط. قد تستخدم خدمة Google Mobile Ads معرّف الإعلانات الخاص بالجهاز (AD_ID) لعرض إعلانات عند تفعيل الإعلانات.</string>
+    <string name="app_info_ok">حسناً</string>
+
+    <!-- Tools & Actions -->
+    <string name="action_back">رجوع</string>
+    <string name="tool_quick_notes">ملاحظات سريعة</string>
+    <string name="tool_weekly_summary">الملخص الأسبوعي</string>
+    <string name="tool_calculator">آلة حاسبة</string>
+    <string name="tool_yawmi_ai">يومي AI</string>
+
+    <!-- Calculator -->
+    <string name="calc_error">خطأ</string>
+    <string name="calc_backspace">حذف رقم</string>
+
+    <!-- Quick Notes -->
+    <string name="notes_search_hint">ابحث في ملاحظاتك...</string>
+    <string name="notes_empty_title">لا توجد ملاحظات سريعة بعد</string>
+    <string name="notes_empty_body">احفظ أفكارك ورسائلك السريعة محلياً على جهازك دون إنترنت.</string>
+    <string name="notes_untitled">ملاحظة بدون عنوان</string>
+    <string name="notes_pin_desc">تثبيت الملاحظة</string>
+    <string name="notes_add_title">ملاحظة جديدة</string>
+    <string name="notes_edit_title">تعديل الملاحظة</string>
+    <string name="notes_field_title">عنوان الملاحظة (اختياري)</string>
+    <string name="notes_field_content">محتوى الملاحظة</string>
+
+    <!-- Weekly Summary -->
+    <string name="weekly_tasks_headline">إنجازات الأسبوع</string>
+    <string name="weekly_tasks_ratio">أتممت %1$d من أصل %2$d مهمة</string>
+    <string name="weekly_dominant_mood">المزاج الأبرز: %1$s</string>
+    <string name="weekly_steps_total">إجمالي الخطوات</string>
+    <string name="weekly_steps_avg">المتوسط: %1$d يومياً</string>
+    <string name="weekly_calories_total">السعرات المحروقة</string>
+    <string name="weekly_workouts_done">%1$d تمارين مكتملة</string>
+    <string name="weekly_habits_checkins">إنجازات العادات</string>
+    <string name="weekly_water_journal">أكواب الماء</string>
+    <string name="weekly_journal_count">%1$d تدوينات يومية</string>
+    <string name="weekly_chart_title">خطوات آخر 7 أيام</string>
+
+    <!-- Yawmi AI -->
+    <string name="ai_requires_firebase_notice">ملاحظة: ميزة الإجابات الحية عبر Gemini تتطلب تفعيل Firebase AI Logic. تُعرض حالياً ردود تجريبية توضيحية.</string>
+    <string name="ai_pro_gate_title">افتح يومي AI مع الاشتراك</string>
+    <string name="ai_pro_gate_body">الميزات الأساسية تبقى مجانية دائماً. الاشتراك الشهري الاختياري (%1$s/شهر) يفتح يومي AI ويزيل الإعلانات.</string>
+    <string name="ai_welcome_message">مرحباً! اسألني أي سؤال عن يومك أو تنظيم مهامك أو أهدافك الصحية.</string>
+    <string name="ai_thinking">جارٍ تجهيز الإجابة...</string>
+    <string name="ai_input_hint">اكتب سؤالك هنا...</string>
+    <string name="ai_send_desc">إرسال السؤال</string>
+
+    <!-- Settings & Subscription -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language_title">اللغة واتجاه الكتابة</string>
+    <string name="settings_theme_title">مظهر التطبيق</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_reminder_title">التذكير اليومي بالمهام</string>
+    <string name="settings_reminder_subtitle">إشعار لطيف اختياري لتذكيرك بمراجعة مهامك اليومية.</string>
+    <string name="settings_reminder_time">وقت التذكير: %1$s</string>
+    <string name="settings_reminder_permission_denied">تم رفض إذن الإشعارات، يمكنك تفعيله من إعدادات النظام.</string>
+    <string name="settings_ads_title">إعلانات Google AdMob</string>
+    <string name="settings_ads_subtitle">عرض إعلانات خفيفة غير مزعجة لدعم تطوير التطبيق المجاني.</string>
+    <string name="settings_ads_removed_for_pro">تمت إزالة الإعلانات تلقائياً لمشتركي يومي Pro.</string>
+    <string name="sub_section_title">اشتراك يومي Pro (اختياري)</string>
+    <string name="sub_section_desc">اشتراك شهري اختياري بسعر %1$s/شهر عبر Google Play Billing لفتح يومي AI وإزالة الإعلانات. جميع الميزات الأساسية تبقى مجانية.</string>
+    <string name="sub_status_active">حالة الاشتراك: يومي Pro مفعّل</string>
+    <string name="sub_status_free">حالة الاشتراك: الخطة المجانية</string>
+    <string name="sub_cta_button">اشترك — %1$s/شهر</string>
+    <string name="sub_cancel_manage_button">إدارة أو إلغاء الاشتراك</string>
+    <string name="sub_restore_button">استعادة المشتريات</string>
+    <string name="sub_billing_unavailable_hint">يتفعّل الدفع الفعلي تلقائياً عند نشر التطبيق وإضافة المنتج yawmi_pro_monthly في Google Play Console.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">تذكير المهام اليومية</string>
+    <string name="notification_channel_desc">إشعار اختياري يومي لتنظيم مهامك في تطبيق يومي</string>
+    <string name="notification_daily_title">حان وقت يومي</string>
+    <string name="notification_daily_body">راجع مهامك وعاداتك اليومية وتقدّم بخطوة هادئة نحو أهدافك.</string>
+
+    <!-- Localized Quick Presets -->
+    <string name="preset_task_1">تخطيط أولويات اليوم</string>
+    <string name="preset_task_2">إنجاز مهمة عمل رئيسية</string>
+    <string name="preset_task_3">مكالمة عائلية دافئة</string>
+    <string name="preset_habit_1">قراءة 20 دقيقة</string>
+    <string name="preset_habit_2">المشي 30 دقيقة</string>
+    <string name="preset_habit_3">تأمل وهدوء</string>
+    <string name="preset_habit_4">تدوين الامتنان</string>
+    <string name="preset_time_bedtime">قبل النوم</string>
+    <string name="preset_workout_walk">مشي سريع صباحي</string>
+    <string name="preset_workout_stretch">إحماء وتمدد</string>
+    <string name="preset_workout_strength">تمارين ضغط وبطن</string>
+    <string name="preset_workout_run">جري خفيف</string>
+    <string name="preset_workout_cycling">ركوب الدراجة</string>
+    <string name="preset_workout_yoga">يوغا وتنفس هادئ</string>
+
+    <!-- New Features: Tips, Facts, Exercises, Reminders, Pro, Full Settings -->
+    <string name="filter_all">الكل</string>
+    <string name="tool_daily_tips">نصائح اليوم</string>
+    <string name="tool_did_you_know">هل تعلم؟</string>
+    <string name="tool_exercises">تمارين منزلية</string>
+    <string name="tool_reminders">التنبيهات</string>
+
+    <string name="tips_screen_title">النصائح اليومية</string>
+    <string name="tips_today_label">نصيحة هذا الصباح</string>
+    <string name="tip_cat_health">الصحة</string>
+    <string name="tip_cat_study">الدراسة</string>
+    <string name="tip_cat_sleep">النوم</string>
+    <string name="tip_cat_sports">الرياضة</string>
+    <string name="tip_cat_time">تنظيم الوقت</string>
+
+    <string name="facts_screen_title">هل تعلم؟</string>
+    <string name="facts_today_label">معلومة اليوم</string>
+    <string name="fact_cat_fruits">خضار وفواكه</string>
+    <string name="fact_cat_body">جسم الإنسان</string>
+    <string name="fact_cat_nature">الطبيعة</string>
+    <string name="fact_cat_science">العلوم</string>
+
+    <string name="exercises_screen_title">مكتبة التمارين المنزلية</string>
+    <string name="exercises_profile_title">ملفك الرياضي</string>
+    <string name="exercises_profile_summary">العمر: %1$d سنة • المستوى: %2$s</string>
+    <string name="exercises_age_label">العمر: %1$d سنة</string>
+    <string name="exercises_level_label">مستوى النشاط</string>
+    <string name="level_beginner">مبتدئ</string>
+    <string name="level_intermediate">متوسط</string>
+    <string name="level_active">نشيط</string>
+    <string name="ex_cat_warmup">إحماء</string>
+    <string name="ex_cat_strength">قوة</string>
+    <string name="ex_cat_flexibility">مرونة</string>
+    <string name="ex_cat_cardio">لياقة</string>
+    <string name="ex_cat_relaxation">استرخاء</string>
+    <string name="exercises_steps_header">طريقة الأداء:</string>
+    <string name="exercises_add_to_today">تسجيل لليوم</string>
+    <string name="exercises_start_timer">ابدأ التمرين</string>
+    <string name="exercises_finish_log">إنهاء وحفظ</string>
+    <string name="exercises_pause">إيقاف مؤقت</string>
+    <string name="exercises_logged_toast">تم حفظ «%1$s» في تمارين اليوم</string>
+
+    <string name="reminders_screen_title">التنبيهات القابلة للتخصيص</string>
+    <string name="reminders_customize">تخصيص التنبيهات</string>
+    <string name="reminders_hide_options">إخفاء الخيارات</string>
+    <string name="reminders_custom_message_label">رسالة تنبيه خاصة (اختياري)</string>
+    <string name="reminders_sound_label">صوت التنبيه</string>
+    <string name="reminders_pick_tone">نغمة النظام</string>
+    <string name="reminders_test_button">تجربة الآن</string>
+    <string name="reminder_type_tasks">تذكير المهام</string>
+    <string name="reminder_type_habits">تذكير العادات</string>
+    <string name="reminder_type_workouts">تذكير التمارين</string>
+    <string name="reminder_type_water">تذكير شرب الماء</string>
+    <string name="reminder_type_sleep">تذكير النوم</string>
+    <string name="reminder_type_study">تذكير الدراسة</string>
+    <string name="reminder_type_daily_tip">نصيحة الصباح</string>
+    <string name="reminder_type_did_you_know">معلومة هل تعلم؟</string>
+    <string name="sound_preset_default">افتراضي</string>
+    <string name="sound_preset_soft">هادئ</string>
+    <string name="sound_preset_chime">رنّة</string>
+    <string name="sound_preset_nature">طبيعة</string>
+    <string name="sound_preset_silent">صامت</string>
+    <string name="notification_channel_custom">نغمة مخصصة</string>
+    <string name="notification_habits_body">حان وقت عاداتك اليومية — خطوة بسيطة تحافظ على سلسلتك.</string>
+    <string name="notification_workouts_body">خصّص بضع دقائق لنشاطك الرياضي اليوم.</string>
+    <string name="notification_water_body">لا تنسَ شرب كوب ماء الآن.</string>
+    <string name="notification_sleep_body">حان وقت الاستعداد لنوم هادئ ومريح.</string>
+    <string name="notification_study_body">وقت مثالي لجلسة دراسة ومراجعة مركّزة.</string>
+    <string name="day_mon_short">إث</string>
+    <string name="day_tue_short">ثل</string>
+    <string name="day_wed_short">أر</string>
+    <string name="day_thu_short">خم</string>
+    <string name="day_fri_short">جم</string>
+    <string name="day_sat_short">سب</string>
+    <string name="day_sun_short">أح</string>
+
+    <string name="sub_page_title">اشتراك يومي AI</string>
+    <string name="sub_price_per_month">%1$s / شهرياً</string>
+    <string name="sub_optional_note">اشتراك اختياري بالكامل — جميع الميزات اليومية الأساسية تبقى مجانية.</string>
+    <string name="sub_active_since">مفعّل منذ: %1$s</string>
+    <string name="sub_renewal_note">لمعرفة تاريخ التجديد أو الانتهاء الدقيق يمكنك إدارة اشتراكك عبر Google Play.</string>
+    <string name="sub_benefits_title">مميزات اشتراك يومي Pro</string>
+    <string name="sub_benefit_ai">مساعد يومي AI للأسئلة والأجوبة</string>
+    <string name="sub_benefit_workout_coach">رسائل تحفيزية ذكية أثناء التمرين</string>
+    <string name="sub_benefit_progress_coach">تشجيع ذكي حسب تقدّمك اليومي</string>
+    <string name="sub_benefit_calculator">الآلة الحاسبة المدمجة السريعة</string>
+    <string name="sub_benefit_extra_stats">إحصائيات إضافية للخطوات والنشاط</string>
+    <string name="sub_benefit_no_ads">إزالة الإعلانات بالكامل</string>
+    <string name="sub_manage_plan_button">عرض الباقة (%1$s)</string>
+
+    <string name="settings_reminders_summary">التنبيهات المفعّلة حالياً: %1$d من 8</string>
+    <string name="settings_motivational_title">الرسائل التحفيزية</string>
+    <string name="settings_motivational_subtitle">إظهار عبارات تشجيعية حسب تقدّمك وأثناء التمارين.</string>
+    <string name="settings_steps_title">تخصيص عداد الخطوات</string>
+    <string name="settings_steps_sensor_toggle">تشغيل مستشعر الخطوات تلقائياً</string>
+    <string name="settings_steps_config_summary">الهدف اليومي: %1$,d خطوة • طول الخطوة: %2$d سم</string>
+    <string name="settings_stride_label">طول الخطوة: %1$d سم</string>
+    <string name="settings_data_title">النسخ الاحتياطي والبيانات</string>
+    <string name="settings_backup_action">نسخ احتياطي</string>
+    <string name="settings_restore_action">استرجاع</string>
+    <string name="settings_export_action">تصدير ملف</string>
+    <string name="settings_share_action">مشاركة</string>
+    <string name="settings_delete_all_action">حذف جميع البيانات</string>
+    <string name="settings_backup_success">تم حفظ الملف بنجاح.</string>
+    <string name="settings_backup_error">تعذر حفظ الملف، حاول مرة أخرى.</string>
+    <string name="settings_restore_success">تم استرجاع %1$d سجل بنجاح.</string>
+    <string name="settings_restore_error">ملف النسخة الاحتياطية غير صالح.</string>
+    <string name="settings_delete_confirm_title">حذف جميع البيانات؟</string>
+    <string name="settings_delete_confirm_body">سيتم حذف المهام والعادات والتمارين والخطوات والملاحظات واليوميات من جهازك نهائياً. لا يمكن التراجع عن ذلك.</string>
+    <string name="settings_delete_done">تم حذف جميع البيانات المحلية.</string>
+    <string name="settings_about_title">معلومات التطبيق والدعم</string>
+    <string name="settings_contact_support">التواصل مع الدعم</string>
+    <string name="settings_support_email_copied">بريد الدعم: %1$s</string>
+
+    <string name="activity_open_library">مكتبة التمارين المنزلية</string>
+    <string name="activity_extra_stats_title">إحصائيات نشاط متقدمة (Pro)</string>
+    <string name="activity_extra_stats_locked">افتح يومي Pro لعرض دقائق النشاط والمسافة المخصصة ومعدل الأسبوع.</string>
+    <string name="activity_active_minutes">%1$d دقيقة نشاط</string>
+    <string name="activity_weekly_pace">معدل %1$,d خطوة/يوم</string>
+    <string name="today_motivation_label">رسالة تحفيزية</string>
+    <string name="developer_credit_home">هذا التطبيق من تطوير:\nعدنان الصالحي</string>
 </resources>

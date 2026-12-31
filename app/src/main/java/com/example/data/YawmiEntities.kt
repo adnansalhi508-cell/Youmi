@@ -122,3 +122,13 @@ data class JournalEntry(
     val mood: String? = null,
     val updatedAt: Long = System.currentTimeMillis()
 )
+
+@Entity(tableName = "quick_notes")
+data class QuickNote(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+    val title: String = "",
+    val content: String,
+    val colorKey: String = "sand",
+    val isPinned: Boolean = false,
+    val updatedAt: Long = System.currentTimeMillis()
+)

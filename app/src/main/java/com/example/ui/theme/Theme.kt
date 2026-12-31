@@ -100,6 +100,7 @@ val YawmiShapes = Shapes(
 @Composable
 fun YawmiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    isRtl: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
@@ -118,7 +119,7 @@ fun YawmiTheme(
     }
 
     CompositionLocalProvider(
-        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalLayoutDirection provides if (isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
         LocalYawmiColors provides extraColors
     ) {
         MaterialTheme(

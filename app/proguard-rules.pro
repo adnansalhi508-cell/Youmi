@@ -19,3 +19,27 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Preserve stack trace line numbers for crash diagnostics on Google Play
+-keepattributes SourceFile,LineNumberTable
+
+# Google Mobile Ads (AdMob)
+-keep class com.google.android.gms.ads.** { *; }
+-keep public class com.google.android.gms.ads.initialization.** { *; }
+-dontwarn com.google.android.gms.ads.**
+
+# Room entities and DAOs
+-keep class com.example.data.** { *; }
+-keepclassmembers class * extends androidx.room.RoomDatabase {
+    <init>();
+}
+
+# Moshi
+-keepattributes Signature, *Annotation*
+-keepclassmembers class * {
+    @com.squareup.moshi.Json <fields>;
+}
+
+# Google Play Billing Library
+-keep class com.android.billingclient.** { *; }
+-dontwarn com.android.billingclient.**
