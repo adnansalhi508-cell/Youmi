@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -69,6 +70,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
+import com.example.LocalYawmiActivity
 import com.example.R
 import com.example.ads.AdMobConfig
 import com.example.billing.BillingUiState
@@ -102,6 +104,7 @@ fun SettingsScreen(
     BackHandler(onBack = onBack)
 
     val context = LocalContext.current
+    val hostActivity = LocalYawmiActivity.current ?: context
     val scope = rememberCoroutineScope()
 
     var showDeleteConfirm by remember { mutableStateOf(false) }
@@ -520,7 +523,10 @@ fun SettingsScreen(
                                         putExtra(Intent.EXTRA_TEXT, report)
                                     }
                                     runCatching {
-                                        context.startActivity(Intent.createChooser(sendIntent, appName))
+                                        val chooser = Intent.createChooser(sendIntent, appName).apply {
+                                            if (hostActivity !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                        }
+                                        hostActivity.startActivity(chooser)
                                     }
                                 }
                             },
@@ -578,9 +584,15 @@ fun SettingsScreen(
                                     putExtra(Intent.EXTRA_SUBJECT, "$appName Support (v${BuildConfig.VERSION_NAME})")
                                 }
                                 runCatching {
-                                    context.startActivity(Intent.createChooser(mailIntent, context.getString(R.string.settings_contact_support)))
+                                    val chooser = Intent.createChooser(
+                                        mailIntent,
+                                        context.getString(R.string.settings_contact_support)
+                                    ).apply {
+                                        if (hostActivity !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    hostActivity.startActivity(chooser)
                                 }.onFailure {
-                                    Toast.makeText(context, supportFallbackMsg, Toast.LENGTH_LONG).show()
+                                    Toast.makeText(hostActivity, supportFallbackMsg, Toast.LENGTH_LONG).show()
                                 }
                             },
                             shape = RoundedCornerShape(14.dp),
@@ -657,8 +669,12 @@ private fun StepConfigDialog(
     onDismiss: () -> Unit,
     onSave: (Int, Int) -> Unit
 ) {
-    var goalFloat by remember { mutableFloatStateOf(initialGoal.toFloat()) }
-    var strideFloat by remember { mutableFloatStateOf(initialStrideCm.toFloat()) }
+    var goalFloat by remember(initialGoal) {
+        mutableFloatStateOf(initialGoal.toFloat().coerceIn(2000f, 25000f))
+    }
+    var strideFloat by remember(initialStrideCm) {
+        mutableFloatStateOf(initialStrideCm.toFloat().coerceIn(50f, 100f))
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,

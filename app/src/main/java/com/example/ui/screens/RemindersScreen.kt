@@ -192,13 +192,15 @@ fun RemindersScreen(
                         }
                     },
                     onPickTime = {
-                        TimePickerDialog(
-                            hostActivity,
-                            { _, h, m -> onSaveReminder(config.copy(hour = h, minute = m)) },
-                            config.hour,
-                            config.minute,
-                            true
-                        ).show()
+                        runCatching {
+                            TimePickerDialog(
+                                hostActivity,
+                                { _, h, m -> onSaveReminder(config.copy(hour = h, minute = m)) },
+                                config.hour,
+                                config.minute,
+                                true
+                            ).show()
+                        }
                     },
                     onToggleDay = { bit ->
                         onSaveReminder(config.toggleDay(bit))

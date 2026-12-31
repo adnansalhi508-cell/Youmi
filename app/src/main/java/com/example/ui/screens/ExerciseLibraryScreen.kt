@@ -425,8 +425,8 @@ private fun FitnessProfileDialog(
     onDismiss: () -> Unit,
     onSave: (Int, ActivityLevel) -> Unit
 ) {
-    var ageFloat by remember { mutableStateOf(initialAge.toFloat()) }
-    var level by remember { mutableStateOf(initialLevel) }
+    var ageFloat by remember(initialAge) { mutableStateOf(initialAge.toFloat().coerceIn(12f, 85f)) }
+    var level by remember(initialLevel) { mutableStateOf(initialLevel) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
