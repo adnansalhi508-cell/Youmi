@@ -25,17 +25,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.SentimentDissatisfied
@@ -135,8 +135,8 @@ fun priorityLabel(priority: TaskPriority): String = when (priority) {
 
 val habitIconOptions: List<Pair<String, ImageVector>> = listOf(
     "water" to Icons.Filled.WaterDrop,
-    "book" to Icons.Filled.MenuBook,
-    "run" to Icons.Filled.DirectionsRun,
+    "book" to Icons.AutoMirrored.Filled.MenuBook,
+    "run" to Icons.AutoMirrored.Filled.DirectionsRun,
     "meditate" to Icons.Filled.SelfImprovement,
     "sun" to Icons.Filled.WbSunny,
     "night" to Icons.Filled.Bedtime,
