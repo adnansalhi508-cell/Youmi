@@ -301,6 +301,8 @@ private fun HabitCard(
     onToggleDate: (dateKey: String, isCurrentlyCompleted: Boolean) -> Unit,
     onDelete: () -> Unit
 ) {
+    var showDeleteConfirm by remember { mutableStateOf(false) }
+
     val completedToday = habitWithStatus.isCompletedOnSelectedDate
     Surface(
         shape = RoundedCornerShape(22.dp),
@@ -383,7 +385,7 @@ private fun HabitCard(
                 }
 
                 IconButton(
-                    onClick = onDelete,
+                    onClick = { showDeleteConfirm = true },
                     modifier = Modifier.testTag("habit_delete_${habitWithStatus.habit.id}")
                 ) {
                     Icon(
@@ -395,47 +397,78 @@ private fun HabitCard(
                 }
             }
 
-            // 7-day interactive completion dots
+            // 7-day interactive completion dots — weighted so narrow 360dp phones never overflow
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 habitWithStatus.lastSevenDaysCompleted.forEach { (dKey, done) ->
                     val isCurrent = dKey == selectedDateKey
                     Box(
                         modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(30.dp)
-                            .clip(CircleShape)
-                            .background(
-                                when {
-                                    done -> MaterialTheme.colorScheme.secondary
-                                    isCurrent -> MaterialTheme.colorScheme.primaryContainer
-                                    else -> MaterialTheme.colorScheme.surfaceContainer
-                                }
-                            )
-                            .clickable { onToggleDate(dKey, done) },
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { onToggleDate(dKey, done) }
+                            .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (done) {
-                            Icon(
-                                imageVector = Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondary,
-                                modifier = Modifier.size(15.dp)
-                            )
-                        } else {
-                            Text(
-                                text = DateHelper.shortWeekdayLetter(dKey),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    when {
+                                        done -> MaterialTheme.colorScheme.secondary
+                                        isCurrent -> MaterialTheme.colorScheme.primaryContainer
+                                        else -> MaterialTheme.colorScheme.surfaceContainer
+                                    }
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (done) {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSecondary,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            } else {
+                                Text(
+                                    text = DateHelper.shortWeekdayLetter(dKey),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
             }
         }
+    }
+
+    if (showDeleteConfirm) {
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirm = false },
+            shape = RoundedCornerShape(24.dp),
+            title = { Text(stringResource(R.string.confirm_delete_habit_title)) },
+            text = { Text(stringResource(R.string.confirm_delete_habit_body, habitWithStatus.habit.name)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showDeleteConfirm = false
+                        onDelete()
+                    },
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text(stringResource(R.string.action_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteConfirm = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
     }
 }
 

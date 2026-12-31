@@ -7,8 +7,8 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 
 /**
- * Wraps the real hardware TYPE_STEP_COUNTER sensor and tracks a per-day baseline
- * in SharedPreferences so daily steps accumulate reliably across app restarts.
+ * Wraps the real hardware TYPE_STEP_COUNTER sensor and emits incremental per-day deltas
+ * so hardware steps combine smoothly with manually entered steps without overwriting them.
  */
 class StepCounterManager(context: Context) : SensorEventListener {
 
@@ -20,12 +20,12 @@ class StepCounterManager(context: Context) : SensorEventListener {
     val isSensorAvailable: Boolean
         get() = stepSensor != null
 
-    private var onStepsUpdated: ((dateKey: String, stepsSinceBaseline: Int) -> Unit)? = null
+    private var onStepsDelta: ((dateKey: String, deltaSteps: Int) -> Unit)? = null
     private var isListening = false
 
-    fun startListening(callback: (dateKey: String, stepsSinceBaseline: Int) -> Unit) {
+    fun startListening(callback: (dateKey: String, deltaSteps: Int) -> Unit) {
         if (!isSensorAvailable || isListening) return
-        onStepsUpdated = callback
+        onStepsDelta = callback
         isListening = sensorManager?.registerListener(
             this,
             stepSensor,
@@ -37,7 +37,7 @@ class StepCounterManager(context: Context) : SensorEventListener {
         if (!isListening) return
         sensorManager?.unregisterListener(this)
         isListening = false
-        onStepsUpdated = null
+        onStepsDelta = null
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
@@ -46,31 +46,37 @@ class StepCounterManager(context: Context) : SensorEventListener {
         val todayKey = DateHelper.todayKey()
 
         val savedDate = prefs.getString(KEY_DATE, null)
-        var baseline = prefs.getInt(KEY_BASELINE, -1)
+        var lastReportedTotal = prefs.getInt(KEY_LAST_TOTAL, -1)
 
-        // Reset baseline on a new day or if the device rebooted (counter dropped below baseline)
-        if (savedDate != todayKey || baseline < 0 || totalSinceBoot < baseline) {
-            baseline = totalSinceBoot
+        // Reset anchor on a new day or if the device rebooted (counter dropped below last seen)
+        if (savedDate != todayKey || lastReportedTotal < 0 || totalSinceBoot < lastReportedTotal) {
+            lastReportedTotal = totalSinceBoot
             prefs.edit()
                 .putString(KEY_DATE, todayKey)
-                .putInt(KEY_BASELINE, baseline)
+                .putInt(KEY_LAST_TOTAL, lastReportedTotal)
                 .apply()
+            return
         }
 
-        val todaySteps = (totalSinceBoot - baseline).coerceAtLeast(0)
-        onStepsUpdated?.invoke(todayKey, todaySteps)
+        val delta = (totalSinceBoot - lastReportedTotal).coerceAtLeast(0)
+        if (delta > 0) {
+            prefs.edit()
+                .putInt(KEY_LAST_TOTAL, totalSinceBoot)
+                .apply()
+            onStepsDelta?.invoke(todayKey, delta)
+        }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
     companion object {
-        private const val KEY_DATE = "baseline_date_key"
-        private const val KEY_BASELINE = "baseline_sensor_steps"
+        private const val KEY_DATE = "sensor_date_key"
+        private const val KEY_LAST_TOTAL = "sensor_last_total_steps"
 
         /** Approximate distance in kilometers assuming ~0.76 m average stride length. */
-        fun estimateDistanceKm(steps: Int): Double = (steps * 0.76) / 1000.0
+        fun estimateDistanceKm(steps: Int): Double = (steps.coerceAtLeast(0) * 0.76) / 1000.0
 
         /** Approximate calories burned from walking steps (~0.04 kcal per step). */
-        fun estimateCaloriesFromSteps(steps: Int): Int = (steps * 0.04).toInt()
+        fun estimateCaloriesFromSteps(steps: Int): Int = (steps.coerceAtLeast(0) * 0.04).toInt()
     }
 }

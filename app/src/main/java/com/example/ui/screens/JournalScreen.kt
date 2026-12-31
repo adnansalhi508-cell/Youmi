@@ -205,6 +205,7 @@ private fun JournalEntryCard(
 ) {
     val mood = DailyMood.fromStorage(entry.mood)
     val gratitudes = listOf(entry.gratitude1, entry.gratitude2, entry.gratitude3).filter { it.isNotBlank() }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
 
     Surface(
         shape = RoundedCornerShape(24.dp),
@@ -283,7 +284,7 @@ private fun JournalEntryCard(
                             modifier = Modifier.size(19.dp)
                         )
                     }
-                    IconButton(onClick = onDelete) {
+                    IconButton(onClick = { showDeleteConfirm = true }) {
                         Icon(
                             imageVector = Icons.Filled.DeleteOutline,
                             contentDescription = stringResource(R.string.desc_delete_item),
@@ -350,6 +351,38 @@ private fun JournalEntryCard(
                 }
             }
         }
+    }
+
+    if (showDeleteConfirm) {
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirm = false },
+            shape = RoundedCornerShape(24.dp),
+            title = { Text(stringResource(R.string.confirm_delete_journal_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.confirm_delete_journal_body,
+                        DateHelper.formatArabicFullDate(entry.dateKey)
+                    )
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showDeleteConfirm = false
+                        onDelete()
+                    },
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text(stringResource(R.string.action_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteConfirm = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
     }
 }
 

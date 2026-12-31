@@ -169,4 +169,10 @@
     <string name="activity_steps_dialog_label">عدد خطوات اليوم</string>
     <string name="activity_intake_dialog_title">تحديث السعرات المتناولة</string>
     <string name="activity_intake_dialog_label">إجمالي السعرات المتناولة</string>
+
+    <!-- Confirmation Dialogs -->
+    <string name="confirm_delete_habit_title">حذف العادة؟</string>
+    <string name="confirm_delete_habit_body">سيتم حذف «%1$s» مع سجل استمراريتها بالكامل.</string>
+    <string name="confirm_delete_journal_title">حذف التدوينة؟</string>
+    <string name="confirm_delete_journal_body">سيتم حذف تدوينة يوم %1$s ولا يمكن التراجع عن ذلك.</string>
 </resources>

@@ -218,15 +218,20 @@ fun ActivityScreen(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
                         )
+                        val scrimBase = MaterialTheme.colorScheme.surface
+                        val bannerTitleColor = MaterialTheme.colorScheme.onSurface
+                        val bannerSubColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        val bannerPillBg = MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.85f)
+
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(
                                     Brush.horizontalGradient(
                                         colorStops = arrayOf(
-                                            0f to Color(0x10FBF7F0),
-                                            0.5f to Color(0x9CFBF7F0),
-                                            1f to Color(0xE8FBF7F0)
+                                            0f to scrimBase.copy(alpha = 0.08f),
+                                            0.5f to scrimBase.copy(alpha = 0.65f),
+                                            1f to scrimBase.copy(alpha = 0.92f)
                                         )
                                     )
                                 )
@@ -245,7 +250,7 @@ fun ActivityScreen(
                                 Text(
                                     text = stringResource(R.string.activity_title),
                                     style = MaterialTheme.typography.headlineMedium,
-                                    color = Color(0xFF2B1A10),
+                                    color = bannerTitleColor,
                                     fontWeight = FontWeight.Bold
                                 )
                                 IconButton(
@@ -256,13 +261,13 @@ fun ActivityScreen(
                                         modifier = Modifier
                                             .size(36.dp)
                                             .clip(CircleShape)
-                                            .background(Color(0xCCFFFBF5)),
+                                            .background(bannerPillBg),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
                                             imageVector = Icons.Filled.Tune,
                                             contentDescription = stringResource(R.string.activity_goals_edit),
-                                            tint = Color(0xFF2B1A10),
+                                            tint = bannerTitleColor,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -276,7 +281,7 @@ fun ActivityScreen(
                                 Text(
                                     text = DateHelper.formatArabicFullDate(uiState.selectedDateKey),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color(0xFF5D3A26),
+                                    color = bannerSubColor,
                                     fontWeight = FontWeight.Medium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -287,14 +292,14 @@ fun ActivityScreen(
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                             contentDescription = stringResource(R.string.desc_prev_day),
-                                            tint = Color(0xFF2B1A10)
+                                            tint = bannerTitleColor
                                         )
                                     }
                                     IconButton(onClick = onNextDay) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                             contentDescription = stringResource(R.string.desc_next_day),
-                                            tint = Color(0xFF2B1A10)
+                                            tint = bannerTitleColor
                                         )
                                     }
                                 }

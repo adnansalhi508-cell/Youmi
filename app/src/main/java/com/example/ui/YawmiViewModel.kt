@@ -238,9 +238,11 @@ class YawmiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startStepSensor() {
         if (!stepCounterManager.isSensorAvailable) return
-        stepCounterManager.startListening { dateKey, stepsSinceBaseline ->
-            viewModelScope.launch {
-                repository.setStepsCount(dateKey, stepsSinceBaseline)
+        stepCounterManager.startListening { dateKey, deltaSteps ->
+            if (deltaSteps > 0) {
+                viewModelScope.launch {
+                    repository.addStepsDelta(dateKey, deltaSteps)
+                }
             }
         }
         isSensorActiveFlow.value = true
